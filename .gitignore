@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.log
+*.xlsx
+*.xls
+*.pdf
+*.zip

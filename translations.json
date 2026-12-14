@@ -1,0 +1,1352 @@
+{
+  "dash": [
+    "Bosh sahifa",
+    "Главная",
+    "Бош саҳифа"
+  ],
+  "stock": [
+    "Ombor",
+    "Склад",
+    "Омбор"
+  ],
+  "import": [
+    "Kirim / import",
+    "Приход / импорт",
+    "Кирим / импорт"
+  ],
+  "sale": [
+    "Sotuv",
+    "Продажи",
+    "Сотув"
+  ],
+  "process": [
+    "Qayta ishlash",
+    "Переработка",
+    "Қайта ишлаш"
+  ],
+  "history": [
+    "Harakatlar",
+    "Операции",
+    "Ҳаракатлар"
+  ],
+  "settings": [
+    "Sozlamalar",
+    "Настройки",
+    "Созламалар"
+  ],
+  "sku": [
+    "Ichki kod",
+    "Артикул",
+    "Ички код"
+  ],
+  "name": [
+    "Nomi",
+    "Название",
+    "Номи"
+  ],
+  "hs": [
+    "TN VED",
+    "ТН ВЭД",
+    "ТН ВЭД"
+  ],
+  "unit": [
+    "Birlik",
+    "Ед. изм.",
+    "Бирлик"
+  ],
+  "qty": [
+    "Miqdor",
+    "Количество",
+    "Миқдор"
+  ],
+  "value": [
+    "Qiymat (UZS)",
+    "Стоимость (UZS)",
+    "Қиймат (UZS)"
+  ],
+  "cost": [
+    "Birlik tannarxi",
+    "Себестоимость единицы",
+    "Бирлик таннархи"
+  ],
+  "new": [
+    "Yangi mahsulot",
+    "Новый товар",
+    "Янги маҳсулот"
+  ],
+  "save": [
+    "Tasdiqlash",
+    "Подтвердить",
+    "Тасдиқлаш"
+  ],
+  "add": [
+    "Qo‘shish",
+    "Добавить",
+    "Қўшиш"
+  ],
+  "remove": [
+    "Tanlanganni olib tashlash",
+    "Удалить выбранное",
+    "Танланганни олиб ташлаш"
+  ],
+  "ref": [
+    "Hujjat raqami",
+    "Номер документа",
+    "Ҳужжат рақами"
+  ],
+  "total": [
+    "Jami tannarx (UZS)",
+    "Общая себестоимость (UZS)",
+    "Жами таннарх (UZS)"
+  ],
+  "pdf": [
+    "PDF yuklash",
+    "Загрузить PDF",
+    "PDF юклаш"
+  ],
+  "product": [
+    "Mahsulot",
+    "Товар",
+    "Маҳсулот"
+  ],
+  "revenue": [
+    "Jami sotuv summasi (UZS)",
+    "Сумма продажи (UZS)",
+    "Жами сотув суммаси (UZS)"
+  ],
+  "note": [
+    "Izoh / mijoz",
+    "Комментарий / клиент",
+    "Изоҳ / мижоз"
+  ],
+  "inputs": [
+    "Sarflanadigan mahsulotlar",
+    "Расходуемые товары",
+    "Сарфланадиган маҳсулотлар"
+  ],
+  "outputs": [
+    "Olinadigan mahsulotlar",
+    "Получаемые товары",
+    "Олинадиган маҳсулотлар"
+  ],
+  "extra": [
+    "Qo‘shimcha xarajat (UZS)",
+    "Доп. расходы (UZS)",
+    "Қўшимча харажат (UZS)"
+  ],
+  "weight": [
+    "Tannarx taqsimot ulushi",
+    "Вес распределения затрат",
+    "Таннарх тақсимот улуши"
+  ],
+  "recipe": [
+    "Jarayon nomi",
+    "Название процесса",
+    "Жараён номи"
+  ],
+  "recipe_save": [
+    "Andozani saqlash",
+    "Сохранить шаблон",
+    "Андозани сақлаш"
+  ],
+  "recipe_load": [
+    "Andozani yuklash",
+    "Загрузить шаблон",
+    "Андозани юклаш"
+  ],
+  "backup": [
+    "Zaxira nusxasi",
+    "Резервная копия",
+    "Захира нусхаси"
+  ],
+  "export": [
+    "Excel eksport",
+    "Экспорт Excel",
+    "Excel экспорт"
+  ],
+  "date": [
+    "Sana",
+    "Дата",
+    "Сана"
+  ],
+  "kind": [
+    "Turi",
+    "Тип",
+    "Тури"
+  ],
+  "profit": [
+    "Yalpi foyda",
+    "Валовая прибыль",
+    "Ялпи фойда"
+  ],
+  "ok": [
+    "Saqlandi",
+    "Сохранено",
+    "Сақланди"
+  ],
+  "error": [
+    "Xato",
+    "Ошибка",
+    "Хато"
+  ],
+  "check": [
+    "Ma’lumotlarni tekshiring. Tasdiqlaysizmi?",
+    "Проверьте данные. Подтвердить?",
+    "Маълумотларни текширинг. Тасдиқлайсизми?"
+  ],
+  "receipt": [
+    "Kirim",
+    "Приход",
+    "Кирим"
+  ],
+  "language": [
+    "Til",
+    "Язык",
+    "Тил"
+  ],
+  "supplier": [
+    "Yetkazuvchi",
+    "Поставщик",
+    "Етказувчи"
+  ],
+  "invoice": [
+    "Invoys",
+    "Инвойс",
+    "Инвойс"
+  ],
+  "rate": [
+    "Kurs",
+    "Курс",
+    "Курс"
+  ],
+  "duty": [
+    "Boj",
+    "Пошлина",
+    "Бож"
+  ],
+  "vat": [
+    "QQS",
+    "НДС",
+    "ҚҚС"
+  ],
+  "fee": [
+    "Yig‘im",
+    "Сбор",
+    "Йиғим"
+  ],
+  "exempt": [
+    "Imtiyoz",
+    "Льгота",
+    "Имтиёз"
+  ],
+  "review": [
+    "PDF tannarxi taxminiy. QQS kiritilmagan. Boj, yig‘im va boshqa xarajatlarni tekshirib, yakuniy tannarxni tahrirlang.",
+    "Себестоимость PDF предварительная, без НДС. Проверьте пошлины, сборы и расходы, исправьте итог.",
+    "PDF таннархи тахминий. ҚҚС киритилмаган. Бож, йиғим ва бошқа харажатларни текшириб, якуний таннархни таҳрирланг."
+  ],
+  "edit": [
+    "Tannarxni tahrirlash",
+    "Изменить себестоимость",
+    "Таннархни таҳрирлаш"
+  ],
+  "docs": [
+    "Hujjatlar",
+    "Документы",
+    "Ҳужжатлар"
+  ],
+  "local": [
+    "Lokal baza",
+    "Локальная база",
+    "Локал база"
+  ],
+  "count": [
+    "Mahsulot turlari",
+    "Виды товаров",
+    "Маҳсулот турлари"
+  ],
+  "details": [
+    "Tafsilotlar",
+    "Подробнее",
+    "Тафсилотлар"
+  ],
+  "xlsx": [
+    "Excel yuklash",
+    "Загрузить Excel",
+    "Excel юклаш"
+  ],
+  "template": [
+    "Excel andoza",
+    "Шаблон Excel",
+    "Excel андоза"
+  ],
+  "path": [
+    "Baza manzili",
+    "Путь к базе",
+    "База манзили"
+  ],
+  "search": [
+    "Qidirish…",
+    "Поиск…",
+    "Қидириш…"
+  ],
+  "empty": [
+    "Ma’lumot mavjud emas",
+    "Нет данных",
+    "Маълумот мавжуд эмас"
+  ],
+  "overview": [
+    "Ombor va biznes ko‘rsatkichlari",
+    "Показатели склада и бизнеса",
+    "Омбор ва бизнес кўрсаткичлари"
+  ],
+  "dark": [
+    "Qorong‘i rejim",
+    "Тёмная тема",
+    "Қоронғи режим"
+  ],
+  "cancel": [
+    "Bekor qilish",
+    "Отмена",
+    "Бекор қилиш"
+  ],
+  "activity": [
+    "So‘nggi amaliyotlar",
+    "Последние операции",
+    "Сўнгги амалиётлар"
+  ],
+  "trend": [
+    "Sotuv dinamikasi",
+    "Динамика продаж",
+    "Сотув динамикаси"
+  ],
+  "composition": [
+    "Ombor qiymati tarkibi",
+    "Структура стоимости склада",
+    "Омбор қиймати таркиби"
+  ],
+  "all": [
+    "Barchasi",
+    "Все",
+    "Барчаси"
+  ],
+  "taxes": [
+    "Bojxona va soliqlar",
+    "Таможня и налоги",
+    "Божхона ва солиқлар"
+  ],
+  "vat_in": [
+    "QQSni tannarxga qo‘shish",
+    "Включить НДС в себестоимость",
+    "ҚҚСни таннархга қўшиш"
+  ],
+  "allocated": [
+    "Taqsimlangan xarajat",
+    "Распределённые расходы",
+    "Тақсимланган харажат"
+  ],
+  "customs": [
+    "Bojxona qiymati (valyutada)",
+    "Таможенная стоимость (валюта)",
+    "Божхона қиймати (валютада)"
+  ],
+  "recalc": [
+    "Qayta hisoblash",
+    "Пересчитать",
+    "Қайта ҳисоблаш"
+  ],
+  "new_import": [
+    "Yangi kirim",
+    "Новый приход",
+    "Янги кирим"
+  ],
+  "stock_status": [
+    "Ombor holati",
+    "Состояние склада",
+    "Омбор ҳолати"
+  ],
+  "available": [
+    "Mavjud",
+    "В наличии",
+    "Мавжуд"
+  ],
+  "out": [
+    "Tugagan",
+    "Нет в наличии",
+    "Тугаган"
+  ],
+  "tax_review": [
+    "QQSni hisobga olish huquqini va bojxona summalarini buxgalter bilan tekshiring. Yig‘im va qo‘shimcha xarajatlar invoys qiymatiga mutanosib taqsimlanadi.",
+    "Проверьте право на зачёт НДС и таможенные суммы с бухгалтером. Сборы и доп. расходы распределяются пропорционально инвойсу.",
+    "ҚҚСни ҳисобга олиш ҳуқуқини ва божхона суммаларини бухгалтер билан текширинг. Йиғим ва қўшимча харажатлар инвойс қийматига мутаносиб тақсимланади."
+  ],
+  "status": [
+    "Holat",
+    "Статус",
+    "Ҳолат"
+  ],
+  "tax_base": [
+    "Hisoblash asosi",
+    "База начисления",
+    "Ҳисоблаш асоси"
+  ],
+  "tax_code": [
+    "To‘lov kodi",
+    "Код платежа",
+    "Тўлов коди"
+  ],
+  "amount": [
+    "Summa",
+    "Сумма",
+    "Сумма"
+  ],
+  "tax_rate": [
+    "Stavka",
+    "Ставка",
+    "Ставка"
+  ],
+  "welcome": [
+    "Xush kelibsiz,",
+    "Добро пожаловать,",
+    "Хуш келибсиз,"
+  ],
+  "warehouse_value": [
+    "Ombor qiymati",
+    "Стоимость склада",
+    "Омбор қиймати"
+  ],
+  "lifetime": [
+    "Jami",
+    "Всего",
+    "Жами"
+  ],
+  "products_title": [
+    "Mahsulotlar (ombor)",
+    "Товары на складе",
+    "Маҳсулотлар (омбор)"
+  ],
+  "days30": [
+    "Oxirgi 30 kun",
+    "Последние 30 дней",
+    "Охирги 30 кун"
+  ],
+  "drafts": [
+    "Qoralamalar",
+    "Черновики",
+    "Қораламалар"
+  ],
+  "open_draft": [
+    "Ochish",
+    "Открыть",
+    "Очиш"
+  ],
+  "cancel_receipt": [
+    "Kirimni bekor qilish",
+    "Отменить приход",
+    "Киримни бекор қилиш"
+  ],
+  "cancelled": [
+    "Bekor qilingan",
+    "Отменён",
+    "Бекор қилинган"
+  ],
+  "reason": [
+    "Bekor qilish sababini kiriting",
+    "Введите причину отмены",
+    "Бекор қилиш сабабини киритинг"
+  ],
+  "cancel_confirm": [
+    "Kirimni bekor qilasizmi?",
+    "Отменить приход?",
+    "Киримни бекор қиласизми?"
+  ],
+  "tax_total": [
+    "Jami bojxona to‘lovlari",
+    "Всего таможенных платежей",
+    "Жами божхона тўловлари"
+  ],
+  "review_doc": [
+    "Hujjatni tekshirish",
+    "Проверка документа",
+    "Ҳужжатни текшириш"
+  ],
+  "validated": [
+    "Korxona va deklaratsiya ma’lumotlari mos",
+    "Данные компании и декларации совпадают",
+    "Корхона ва декларация маълумотлари мос"
+  ],
+  "review_checkbox": [
+    "Hujjat va mahsulotlarni tekshirdim",
+    "Я проверил документ и товары",
+    "Ҳужжат ва маҳсулотларни текширдим"
+  ],
+  "approve_confirm": [
+    "Omborga kirimni yakuniy tasdiqlaysizmi?",
+    "Окончательно подтвердить приход?",
+    "Омборга киримни якуний тасдиқлайсизми?"
+  ],
+  "audit": [
+    "O‘zgarishlar tarixi",
+    "Журнал изменений",
+    "Ўзгаришлар тарихи"
+  ],
+  "draft_created": [
+    "Qoralama yaratildi",
+    "Черновик создан",
+    "Қоралама яратилди"
+  ],
+  "draft_deleted": [
+    "Qoralama bekor qilindi",
+    "Черновик удалён",
+    "Қоралама бекор қилинди"
+  ],
+  "receipt_approved": [
+    "Kirim tasdiqlandi",
+    "Приход подтверждён",
+    "Кирим тасдиқланди"
+  ],
+  "receipt_cancel": [
+    "Kirim bekor qilindi",
+    "Приход отменён",
+    "Кирим бекор қилинди"
+  ],
+  "WRONG_COMPANY": [
+    "Boshqa korxona: STIR yoki nom mos emas",
+    "Другая компания: ИНН или название не совпадает",
+    "Бошқа корхона: СТИР ёки ном мос эмас"
+  ],
+  "INVALID_PDF": [
+    "Hujjat formati mos emas",
+    "Неподдерживаемый формат документа",
+    "Ҳужжат формати мос эмас"
+  ],
+  "TOTAL_MISMATCH": [
+    "Invoys summasi yoki mahsulot soni mos emas",
+    "Не совпадает сумма инвойса или число товаров",
+    "Инвойс суммаси ёки маҳсулот сони мос эмас"
+  ],
+  "TAX_MISMATCH": [
+    "Bojxona to‘lovlari jami mos emas",
+    "Не совпадает итог таможенных платежей",
+    "Божхона тўловлари жами мос эмас"
+  ],
+  "UNKNOWN_TAX": [
+    "Noma’lum soliq kodi yoki holati",
+    "Неизвестный код или статус платежа",
+    "Номаълум солиқ коди ёки ҳолати"
+  ],
+  "DUPLICATE": [
+    "Deklaratsiya avval kirim qilingan",
+    "Декларация уже проведена",
+    "Декларация аввал кирим қилинган"
+  ],
+  "INVALID_DRAFT": [
+    "Qoralama yoki kirim mavjud emas",
+    "Черновик или приход недоступен",
+    "Қоралама ёки кирим мавжуд эмас"
+  ],
+  "REVIEW_REQUIRED": [
+    "Tekshiruvni tasdiqlang",
+    "Подтвердите проверку",
+    "Текширувни тасдиқланг"
+  ],
+  "REASON_REQUIRED": [
+    "Sababni kiriting",
+    "Укажите причину",
+    "Сабабни киритинг"
+  ],
+  "USED_STOCK": [
+    "Mahsulot sarflangan: kirimni bekor qilib bo‘lmaydi",
+    "Товар использован: отмена прихода запрещена",
+    "Маҳсулот сарфланган: киримни бекор қилиб бўлмайди"
+  ],
+  "DUPLICATE_DRAFT": [
+    "Bu raqamli boshqa qoralama mavjud",
+    "Существует другой черновик с этим номером",
+    "Бу рақамли бошқа қоралама мавжуд"
+  ],
+  "active": [
+    "Faol mahsulotlar",
+    "Активные товары",
+    "Фаол маҳсулотлар"
+  ],
+  "archived": [
+    "Arxivlangan",
+    "Архивные",
+    "Архивланган"
+  ],
+  "finance": [
+    "Moliya",
+    "Финансы",
+    "Молия"
+  ],
+  "b_upload": [
+    "Bank Excel yuklash",
+    "Загрузка банковского Excel",
+    "Банк Excel юклаш"
+  ],
+  "b_hint": [
+    "Faqat tasdiqlangan Hamkorbank hisobvarag‘i. Pul oqimi ombor qoldig‘ini o‘zgartirmaydi.",
+    "Только подтверждённый счёт Hamkorbank. Денежный поток не меняет склад.",
+    "Фақат тасдиқланган Hamkorbank ҳисобварағи. Пул оқими омбор қолдиғини ўзгартирмайди."
+  ],
+  "b_preview": [
+    "Tekshirish",
+    "Проверка",
+    "Текшириш"
+  ],
+  "b_new": [
+    "Yangi",
+    "Новые",
+    "Янги"
+  ],
+  "b_duplicate": [
+    "Takroriy",
+    "Повторные",
+    "Такрорий"
+  ],
+  "b_conflict": [
+    "Ziddiyatli",
+    "Конфликтные",
+    "Зиддиятли"
+  ],
+  "b_review": [
+    "Tekshirdim va tasdiqlayman",
+    "Проверено, подтверждаю",
+    "Текширдим ва тасдиқлайман"
+  ],
+  "b_approve": [
+    "Tasdiqlash",
+    "Подтвердить",
+    "Тасдиқлаш"
+  ],
+  "b_income": [
+    "Pul kirimi",
+    "Поступления",
+    "Пул кирими"
+  ],
+  "b_outflow": [
+    "Pul chiqimi",
+    "Списания",
+    "Пул чиқими"
+  ],
+  "b_net": [
+    "Sof pul oqimi",
+    "Чистый денежный поток",
+    "Соф пул оқими"
+  ],
+  "b_count": [
+    "Tranzaksiyalar soni",
+    "Число операций",
+    "Транзакциялар сони"
+  ],
+  "b_filters": [
+    "Filtrlar",
+    "Фильтры",
+    "Фильтрлар"
+  ],
+  "b_from": [
+    "Boshlanish",
+    "Начало",
+    "Бошланиш"
+  ],
+  "b_to": [
+    "Tugash",
+    "Конец",
+    "Тугаш"
+  ],
+  "b_category": [
+    "Toifa",
+    "Категория",
+    "Тоифа"
+  ],
+  "b_filter": [
+    "Filtrlash",
+    "Фильтровать",
+    "Фильтрлаш"
+  ],
+  "b_flow": [
+    "Pul oqimi",
+    "Денежный поток",
+    "Пул оқими"
+  ],
+  "b_period": [
+    "Davr",
+    "Период",
+    "Давр"
+  ],
+  "b_categories": [
+    "Chiqimlar tarkibi",
+    "Структура списаний",
+    "Чиқимлар таркиби"
+  ],
+  "b_partners": [
+    "Hamkorlar",
+    "Контрагенты",
+    "Ҳамкорлар"
+  ],
+  "b_partner": [
+    "Hamkor",
+    "Контрагент",
+    "Ҳамкор"
+  ],
+  "b_transactions": [
+    "Bank tranzaksiyalari",
+    "Банковские операции",
+    "Банк транзакциялари"
+  ],
+  "b_id": [
+    "Tranzaksiya raqami",
+    "Номер транзакции",
+    "Транзакция рақами"
+  ],
+  "b_purpose": [
+    "To‘lov maqsadi",
+    "Назначение платежа",
+    "Тўлов мақсади"
+  ],
+  "b_cash_warning": [
+    "Pul oqimi foyda emas. Avtomatik toifalarni tekshiring.",
+    "Денежный поток не равен прибыли. Проверьте категории.",
+    "Пул оқими фойда эмас. Автоматик тоифаларни текширинг."
+  ],
+  "b_rules": [
+    "Toifalash qoidalari",
+    "Правила категоризации",
+    "Тоифалаш қоидалари"
+  ],
+  "b_pattern": [
+    "Kalit so‘z",
+    "Ключевое слово",
+    "Калит сўз"
+  ],
+  "b_save_rule": [
+    "Qoidani saqlash",
+    "Сохранить правило",
+    "Қоидани сақлаш"
+  ],
+  "b_reconcile": [
+    "Bojxona bilan solishtirish",
+    "Сверка с таможней",
+    "Божхона билан солиштириш"
+  ],
+  "b_reconcile_hint": [
+    "To‘lovlarni qo‘lda bog‘lang. Bojxona hisobi va bank oqimi qo‘shilmaydi.",
+    "Свяжите платежи вручную. Таможенные начисления не суммируются с банковским потоком.",
+    "Тўловларни қўлда боғланг. Божхона ҳисоби ва банк оқими қўшилмайди."
+  ],
+  "b_declared": [
+    "Deklaratsiya to‘lovi",
+    "Начислено по декларации",
+    "Декларация тўлови"
+  ],
+  "b_linked": [
+    "Bog‘langan to‘lov",
+    "Связанный платёж",
+    "Боғланган тўлов"
+  ],
+  "b_difference": [
+    "Farq",
+    "Разница",
+    "Фарқ"
+  ],
+  "b_batches": [
+    "Excel import tarixi",
+    "История импорта Excel",
+    "Excel импорт тарихи"
+  ],
+  "b_opening": [
+    "Boshlang‘ich qoldiq",
+    "Начальный остаток",
+    "Бошланғич қолдиқ"
+  ],
+  "b_closing": [
+    "Yakuniy qoldiq",
+    "Конечный остаток",
+    "Якуний қолдиқ"
+  ],
+  "b_active": [
+    "Faol",
+    "Активный",
+    "Фаол"
+  ],
+  "b_draft": [
+    "Qoralama",
+    "Черновик",
+    "Қоралама"
+  ],
+  "b_cancelled": [
+    "Bekor qilingan",
+    "Отменён",
+    "Бекор қилинган"
+  ],
+  "b_resume": [
+    "Qoralamani ochish",
+    "Открыть черновик",
+    "Қораламани очиш"
+  ],
+  "b_cancel": [
+    "Bekor qilish",
+    "Отменить",
+    "Бекор қилиш"
+  ],
+  "b_choose": [
+    "Excel tanlang",
+    "Выберите Excel",
+    "Excel танланг"
+  ],
+  "b_link": [
+    "Bojxonaga bog‘lash",
+    "Связать с таможней",
+    "Божхонага боғлаш"
+  ],
+  "b_unlink": [
+    "Bog‘lanishni uzish",
+    "Удалить связь",
+    "Боғланишни узиш"
+  ],
+  "b_all": [
+    "Barchasi",
+    "Все",
+    "Барчаси"
+  ],
+  "b_sales": [
+    "Savdo tushumi",
+    "Выручка",
+    "Савдо тушуми"
+  ],
+  "b_purchase": [
+    "Xarid",
+    "Закупка",
+    "Харид"
+  ],
+  "b_customs": [
+    "Bojxona",
+    "Таможня",
+    "Божхона"
+  ],
+  "b_tax": [
+    "Soliq",
+    "Налоги",
+    "Солиқ"
+  ],
+  "b_utilities": [
+    "Kommunal",
+    "Коммунальные услуги",
+    "Коммунал"
+  ],
+  "b_salary": [
+    "Ish haqi",
+    "Зарплата",
+    "Иш ҳақи"
+  ],
+  "b_bank": [
+    "Bank xizmati",
+    "Банковские услуги",
+    "Банк хизмати"
+  ],
+  "b_transport": [
+    "Transport",
+    "Транспорт",
+    "Транспорт"
+  ],
+  "b_production": [
+    "Ishlab chiqarish",
+    "Производство",
+    "Ишлаб чиқариш"
+  ],
+  "b_credit": [
+    "Kredit / qarz",
+    "Кредит / займ",
+    "Кредит / қарз"
+  ],
+  "b_internal": [
+    "Ichki o‘tkazma",
+    "Внутренний перевод",
+    "Ички ўтказма"
+  ],
+  "b_unknown": [
+    "Aniqlanmagan",
+    "Не определено",
+    "Аниқланмаган"
+  ],
+  "b_BANK_CONFLICT": [
+    "Tranzaksiya ma’lumotlari ziddiyatli; import bloklandi",
+    "Конфликт данных операции; импорт заблокирован",
+    "Транзакция маълумотлари зиддиятли; импорт блокланди"
+  ],
+  "BANK_ACCOUNT": [
+    "Hisob raqami mos emas",
+    "Неверный счёт",
+    "Ҳисоб рақами мос эмас"
+  ],
+  "BANK_FORMAT": [
+    "Excel formati noto‘g‘ri",
+    "Неверный формат Excel",
+    "Excel формати нотўғри"
+  ],
+  "BANK_TOTAL": [
+    "Bank jami yoki qoldiq mos emas",
+    "Итоги или остаток не совпадают",
+    "Банк жами ёки қолдиқ мос эмас"
+  ],
+  "BANK_AMOUNT": [
+    "Noto‘g‘ri summa",
+    "Неверная сумма",
+    "Нотўғри сумма"
+  ],
+  "BANK_LINK": [
+    "Bog‘lash mumkin emas",
+    "Связь невозможна",
+    "Боғлаш мумкин эмас"
+  ],
+  "BANK_CONFLICT": [
+    "Tranzaksiya ma’lumotlari ziddiyatli; import bloklandi",
+    "Конфликт данных операции; импорт заблокирован",
+    "Транзакция маълумотлари зиддиятли; импорт блокланди"
+  ],
+  "b_day": [
+    "Kunlik",
+    "По дням",
+    "Кунлик"
+  ],
+  "b_month": [
+    "Oylik",
+    "По месяцам",
+    "Ойлик"
+  ],
+  "b_year": [
+    "Yillik",
+    "По годам",
+    "Йиллик"
+  ],
+  "b_overview": [
+    "Umumiy tahlil",
+    "Обзор",
+    "Умумий таҳлил"
+  ],
+  "b_manage": [
+    "Boshqaruv va tarix",
+    "Управление и история",
+    "Бошқарув ва тарих"
+  ],
+  "b_direction": [
+    "Pul harakati",
+    "Направление",
+    "Пул ҳаракати"
+  ],
+  "b_reset": [
+    "Filtrni tozalash",
+    "Сбросить фильтры",
+    "Филтрни тозалаш"
+  ],
+  "b_monthly": [
+    "Oylar bo‘yicha pul oqimi",
+    "Денежный поток по месяцам",
+    "Ойлар бўйича пул оқими"
+  ],
+  "b_page_size": [
+    "Sahifadagi qatorlar",
+    "Строк на странице",
+    "Саҳифадаги қаторлар"
+  ],
+  "b_details": [
+    "Batafsil",
+    "Подробнее",
+    "Батафсил"
+  ],
+  "b_saved": [
+    "Saqlangan filtrlar",
+    "Сохранённые фильтры",
+    "Сақланган фильтрлар"
+  ],
+  "b_apply_saved": [
+    "Qo‘llash",
+    "Применить",
+    "Қўллаш"
+  ],
+  "b_save_filter": [
+    "Filtrni saqlash",
+    "Сохранить фильтр",
+    "Фильтрни сақлаш"
+  ],
+  "b_delete_filter": [
+    "Filtrni o‘chirish",
+    "Удалить фильтр",
+    "Фильтрни ўчириш"
+  ],
+  "b_export_filter": [
+    "Excel eksport",
+    "Экспорт Excel",
+    "Excel экспорт"
+  ],
+  "b_clear_partner": [
+    "Hamkor filtrini tozalash",
+    "Сбросить контрагента",
+    "Ҳамкор фильтрини тозалаш"
+  ],
+  "b_filter_name": [
+    "Filtr nomi",
+    "Название фильтра",
+    "Фильтр номи"
+  ],
+  "b_top_income": [
+    "Top 10 — pul kirimi",
+    "Топ 10 — поступления",
+    "Топ 10 — пул кирими"
+  ],
+  "b_top_outflow": [
+    "Top 10 — pul chiqimi",
+    "Топ 10 — списания",
+    "Топ 10 — пул чиқими"
+  ],
+  "b_partner_account": [
+    "Hamkor hisob raqami",
+    "Счёт контрагента",
+    "Ҳамкор ҳисоб рақами"
+  ],
+  "b_loading": [
+    "Yuklanmoqda…",
+    "Загрузка…",
+    "Юкланмоқда…"
+  ],
+  "b_reclassify": [
+    "Aniqlanmaganlarni qayta toifalash",
+    "Повторная классификация неопределённых",
+    "Аниқланмаганларни қайта тоифалаш"
+  ],
+  "b_reclassify_hint": [
+    "Faqat aniqlanmagan va V3.2 da qo‘lda belgilanmagan tranzaksiyalar.",
+    "Только неопределённые операции без ручной категории в V3.2.",
+    "Фақат аниқланмаган ва V3.2 да қўлда белгиланмаган транзакциялар."
+  ],
+  "p_title": [
+    "Moliyaviy natija",
+    "Финансовый результат",
+    "Молиявий натижа"
+  ],
+  "p_period": [
+    "Hisobot davri",
+    "Период отчёта",
+    "Ҳисобот даври"
+  ],
+  "p_apply": [
+    "Hisoblash",
+    "Рассчитать",
+    "Ҳисоблаш"
+  ],
+  "p_notice": [
+    "Hisoblash chegarasi",
+    "Границы расчёта",
+    "Ҳисоблаш чегараси"
+  ],
+  "p_explain": [
+    "Yalpi foyda faqat omborda rasmiylashtirilgan sotuvlardan hisoblanadi. Bank tushumi daromadga teng emas. Sof foyda uchun barcha operatsion xarajatlar, soliqlar va to‘liq sotuv hisobi kerak. Ombor qiymati joriy holatga tegishli.",
+    "Валовая прибыль рассчитана только по оформленным складским продажам. Банковские поступления не равны выручке. Для чистой прибыли нужны полный учёт продаж, расходов и налогов. Стоимость запасов текущая.",
+    "Ялпи фойда фақат омборда расмийлаштирилган сотувлардан ҳисобланади. Банк тушуми даромадга тенг эмас. Соф фойда учун барча операцион харажатлар, солиқлар ва тўлиқ сотув ҳисоби керак. Омбор қиймати жорий ҳолатга тегишли."
+  ],
+  "p_revenue": [
+    "Rasmiylashtirilgan sotuv",
+    "Оформленные продажи",
+    "Расмийлаштирилган сотув"
+  ],
+  "p_cogs": [
+    "Sotilgan mahsulot tannarxi",
+    "Себестоимость продаж",
+    "Сотилган маҳсулот таннархи"
+  ],
+  "p_gross": [
+    "Yalpi foyda",
+    "Валовая прибыль",
+    "Ялпи фойда"
+  ],
+  "p_stock": [
+    "Joriy ombor qiymati",
+    "Текущая стоимость запасов",
+    "Жорий омбор қиймати"
+  ],
+  "p_booked": [
+    "Ombor sotuvlari bo‘yicha natija",
+    "Результат складских продаж",
+    "Омбор сотувлари бўйича натижа"
+  ],
+  "p_sales_count": [
+    "Sotuvlar soni",
+    "Количество продаж",
+    "Сотувлар сони"
+  ],
+  "p_margin": [
+    "Yalpi marja",
+    "Валовая маржа",
+    "Ялпи маржа"
+  ],
+  "p_cash_in": [
+    "Bank kirimi",
+    "Поступления банка",
+    "Банк кирими"
+  ],
+  "p_cash_out": [
+    "Bank chiqimi",
+    "Списания банка",
+    "Банк чиқими"
+  ],
+  "p_net": [
+    "Sof pul oqimi",
+    "Чистый денежный поток",
+    "Соф пул оқими"
+  ],
+  "p_unknown": [
+    "Toifalanmagan chiqim",
+    "Неклассифицированные списания",
+    "Тоифаланмаган чиқим"
+  ],
+  "p_cash": [
+    "Bank pul oqimi",
+    "Денежный поток банка",
+    "Банк пул оқими"
+  ],
+  "p_breakdown": [
+    "Pul oqimi toifalari",
+    "Категории денежных потоков",
+    "Пул оқими тоифалари"
+  ],
+  "p_reconcile": [
+    "Bojxona-bank solishtiruvi",
+    "Сверка таможни и банка",
+    "Божхона-банк солиштируви"
+  ],
+  "p_rec_hint": [
+    "Takliflar deklaratsiya raqami yoki summa bo‘yicha. Moslik to‘lov dalili emas. Tasdiqlashdan oldin to‘lov maqsadini tekshiring. Bog‘lash tannarx va bank summalarini o‘zgartirmaydi.",
+    "Предложения по номеру декларации или сумме. Совпадение не доказывает оплату. Проверьте назначение платежа. Связь не меняет себестоимость и банковские суммы.",
+    "Таклифлар декларация рақами ёки сумма бўйича. Мослик тўлов далили эмас. Тасдиқлашдан олдин тўлов мақсадини текширинг. Боғлаш таннарх ва банк суммаларини ўзгартирмайди."
+  ],
+  "p_candidates": [
+    "To‘lovlar va takliflar",
+    "Платежи и предложения",
+    "Тўловлар ва таклифлар"
+  ],
+  "p_match": [
+    "Moslik turi",
+    "Тип совпадения",
+    "Мослик тури"
+  ],
+  "p_reference": [
+    "Deklaratsiya raqami",
+    "Номер декларации",
+    "Декларация рақами"
+  ],
+  "p_amount": [
+    "Summa",
+    "Сумма",
+    "Сумма"
+  ],
+  "p_confirm_link": [
+    "Bog‘lash",
+    "Связать",
+    "Боғлаш"
+  ],
+  "p_unlink": [
+    "Ajratish",
+    "Отвязать",
+    "Ажратиш"
+  ],
+  "p_link_amount": [
+    "Bog‘lanadigan summa (UZS)",
+    "Сумма связи (UZS)",
+    "Боғланадиган сумма (UZS)"
+  ],
+  "p_rec_confirm": [
+    "To‘lovni tekshirdingizmi?",
+    "Платёж проверен?",
+    "Тўловни текширдингизми?"
+  ],
+  "LINK_OVER": [
+    "Bog‘langan summa deklaratsiya to‘lovidan oshadi",
+    "Сумма связей превышает начисление",
+    "Боғланган сумма декларация тўловидан ошади"
+  ],
+  "BAD_PERIOD": [
+    "Sana oralig‘i noto‘g‘ri",
+    "Неверный период",
+    "Сана оралиғи нотўғри"
+  ],
+  "supply": [
+    "Xaridlar",
+    "Закупки",
+    "Харидлар"
+  ],
+  "s_upload": [
+    "Invoys va Packing List yuklash",
+    "Загрузка инвойса и упаковочного листа",
+    "Инвойс ва Packing List юклаш"
+  ],
+  "s_hint": [
+    "Xarid partiyasi ombor qoldig‘ini o‘zgartirmaydi. CI va PL bir faylda bo‘lishi kerak.",
+    "Партия закупки не меняет остатки склада. CI и PL должны быть в одном файле.",
+    "Харид партияси омбор қолдиғини ўзгартирмайди. CI ва PL бир файлда бўлиши керак."
+  ],
+  "s_preview": [
+    "Tekshirish",
+    "Проверка",
+    "Текшириш"
+  ],
+  "s_packages": [
+    "Qadoqlar",
+    "Места",
+    "Қадоқлар"
+  ],
+  "s_net": [
+    "Netto (kg)",
+    "Нетто (кг)",
+    "Нетто (кг)"
+  ],
+  "s_gross": [
+    "Brutto (kg)",
+    "Брутто (кг)",
+    "Брутто (кг)"
+  ],
+  "s_price": [
+    "Narx (USD/kg)",
+    "Цена (USD/кг)",
+    "Нарх (USD/кг)"
+  ],
+  "s_amount": [
+    "Summa (USD)",
+    "Сумма (USD)",
+    "Сумма (USD)"
+  ],
+  "s_registry": [
+    "Xarid partiyalari",
+    "Партии закупок",
+    "Харид партиялари"
+  ],
+  "s_suppliers": [
+    "Yetkazib beruvchilar",
+    "Поставщики",
+    "Етказиб берувчилар"
+  ],
+  "s_count": [
+    "Partiyalar soni",
+    "Количество партий",
+    "Партиялар сони"
+  ],
+  "s_pending": [
+    "Xarid qayd etildi",
+    "Закупка зарегистрирована",
+    "Харид қайд этилди"
+  ],
+  "s_loading": [
+    "Yuklanmoqda…",
+    "Загрузка…",
+    "Юкланмоқда…"
+  ],
+  "SUPPLY_DUPLICATE": [
+    "Bu invoys allaqachon tasdiqlangan",
+    "Этот инвойс уже подтверждён",
+    "Бу инвойс аллақачон тасдиқланган"
+  ],
+  "s_choose": [
+    "Fayl tanlang",
+    "Выберите файл",
+    "Файл танланг"
+  ],
+  "logistics": [
+    "Logistika",
+    "Логистика",
+    "Логистика"
+  ],
+  "l_transit": [
+    "Yo‘lda",
+    "В пути",
+    "Йўлда"
+  ],
+  "l_partial": [
+    "Qisman / tafovut",
+    "Частично / расхождение",
+    "Қисман / тафовут"
+  ],
+  "l_matched": [
+    "Solishtirildi",
+    "Сверено",
+    "Солиштирилди"
+  ],
+  "l_hint": [
+    "Faqat tasdiqlangan deklaratsiyalar. Bog‘lash omborni o‘zgartirmaydi. — og‘irlik ma’lumoti yo‘q.",
+    "Только подтверждённые декларации. Связь не меняет склад. — нет данных веса.",
+    "Фақат тасдиқланган декларациялар. Боғлаш омборни ўзгартирмайди. — оғирлик маълумоти йўқ."
+  ],
+  "l_refresh": [
+    "Yangilash",
+    "Обновить",
+    "Янгилаш"
+  ],
+  "l_iq": [
+    "Invoys miqdori",
+    "Количество инвойса",
+    "Инвойс миқдори"
+  ],
+  "l_dq": [
+    "Deklaratsiya miqdori",
+    "Количество декларации",
+    "Декларация миқдори"
+  ],
+  "l_diff": [
+    "Miqdor farqi",
+    "Разница количества",
+    "Миқдор фарқи"
+  ],
+  "l_iv": [
+    "Invoys USD",
+    "Инвойс USD",
+    "Инвойс USD"
+  ],
+  "l_dv": [
+    "Deklaratsiya USD",
+    "Декларация USD",
+    "Декларация USD"
+  ],
+  "l_iweight": [
+    "Invoys netto/brutto",
+    "Инвойс нетто/брутто",
+    "Инвойс нетто/брутто"
+  ],
+  "l_dweight": [
+    "Deklaratsiya netto/brutto",
+    "Декларация нетто/брутто",
+    "Декларация нетто/брутто"
+  ],
+  "l_linked": [
+    "Bog‘langan",
+    "Связанные",
+    "Боғланган"
+  ],
+  "l_candidates": [
+    "Mos deklaratsiyalar",
+    "Подходящие декларации",
+    "Мос декларациялар"
+  ],
+  "l_link": [
+    "Bog‘lash",
+    "Связать",
+    "Боғлаш"
+  ],
+  "l_unlink": [
+    "Ajratish",
+    "Отвязать",
+    "Ажратиш"
+  ],
+  "l_weight_unknown": [
+    "Miqdor mos, og‘irlik noma’lum",
+    "Количество совпало, вес неизвестен",
+    "Миқдор мос, оғирлик номаълум"
+  ],
+  "LOGISTICS_MISMATCH": [
+    "Deklaratsiya invoysga mos emas",
+    "Декларация не соответствует инвойсу",
+    "Декларация инвойсга мос эмас"
+  ],
+  "LOGISTICS_DUPLICATE": [
+    "Deklaratsiya allaqachon bog‘langan",
+    "Декларация уже связана",
+    "Декларация аллақачон боғланган"
+  ]
+}
