@@ -4,6 +4,8 @@ from contextlib import nullcontext
 from decimal import Decimal, ROUND_HALF_UP
 from datetime import datetime
 D=Decimal
+FEES=('10','12')  # customs charges that go into landed cost besides duty
+INVOICE=re.compile(r'ИНВ\s*№\s*(\S+)(?:\s+от\s+(\d{2}\.\d{2}\.\d{4}))?')
 
 def num(v):
     n=D(str(v).strip().replace(',','.'))
@@ -74,34 +76,79 @@ class Store:
     def backup(self,path):
         with sqlite3.connect(path) as dest: self.db.backup(dest)
 
-def read_pdf(path):
+def pdf_pages(path):
+    """Printed text of every form field, one dict per PDF page.
+
+    Declarations with more than four goods repeat the same field names on each
+    continuation sheet, so the stored /V values there belong to another sheet.
+    Only the widget appearance (what is actually printed) is reliable.
+    """
     from pypdf import PdfReader
-    f=PdfReader(path).get_fields() or {}
-    def g(k): return str(f.get(k,{}).get('/V','') or '').strip()
-    if not g('g7') or not g('g33'): raise ValueError('Unsupported PDF form; use manual entry')
+    pages=[]
+    try:
+        for page in PdfReader(path).pages:
+            fields={}
+            for ref in page.get('/Annots') or []:
+                widget=ref.get_object(); node=widget; name=[]; value=None
+                while node is not None:
+                    if '/T' in node: name.insert(0,str(node['/T']))
+                    if value is None and '/V' in node: value=node['/V']
+                    node=node['/Parent'].get_object() if '/Parent' in node else None
+                if not name: continue
+                shown=widget.get('/AP',{}).get('/N')
+                if shown is not None and hasattr(shown.get_object(),'get_data'): value=page.extract_xform_text(shown.get_object())
+                fields['.'.join(name)]=str(value or '').strip()
+            pages.append(fields)
+    except Exception as e: raise ValueError('INVALID_PDF') from e
+    return pages
+
+UNITS={'м2':'m²','м²':'m²','кв.м':'m²','кг':'kg','шт':'pcs','комп':'pcs','компл':'pcs','комплект':'pcs','пар':'pair','пара':'pair','пары':'pair','м':'m','л':'l','т':'t'}
+AMOUNT=re.compile(r'(\d+(?:[.,]\d+)?)\s*(м2|м²|кг|шт|комп\w*|пар[аы]?)(?!\w)',re.I)
+
+def goods_line(desc,extra,net):
+    """Name, quantity and unit of one goods item (boxes 31, 38 and 41)."""
+    text=re.sub(r'\s+',' ',desc).strip()
+    text=re.sub(r'^1:\s*(1\.\s*)?','',text)
+    text=re.split(r'\s2\.\s*\d+\s*мест',text)[0]
+    m=AMOUNT.search(text)
+    name=text[:m.start()] if m else text.split(' - ')[0]
+    name=re.sub(r'(?:[\s,;:–-]+|\b(?:всего|вес|кол)\b\.?)+$','',name) or text
+    # The supplementary unit is the legally declared quantity; the description is a fallback.
+    e=re.fullmatch(r'(\d+(?:[.,]\d+)?)\s*(\S+)',extra.strip())
+    if e: q,u=e.groups()
+    elif m: q,u=m.groups()
+    else: return name,net,'kg'
+    u=u.lower().rstrip('.')
+    return name,q.replace(',','.'),UNITS.get(u) or ('pcs' if u.startswith('комп') else u)
+
+def read_pdf(path):
+    pages=pdf_pages(path); f=pages[0] if pages else {}
+    def g(k): return f.get(k,'')
+    if not g('g7') or not g('g33'): raise ValueError('PDF_NO_FORM')
     ref=re.sub(r'\s*/\s*','/',g('g7')); rate=num(g('g23').split('/')[-1]); rows=[]
-    for idx,suffix in enumerate(['','0','1','2']):
-        hs=g('g33'+suffix)
+    for page,suffix in [(f,'')]+[(p,s) for p in pages[1:] for s in ('0','1','2')]:
+        def c(k): return page.get(k+suffix,'')
+        hs=c('g33')
         if not hs: continue
-        desc=g('g31name' if not suffix else 'g31'+suffix); raw=g('g44'+suffix)
-        m=re.search(r'(\d+(?:[.,]\d+)?)\s*(м2|м²|кг)',desc,re.I)
-        q=m.group(1) if m else g('g38'+suffix); unit='m²' if m and m.group(2).lower() in ('м2','м²') else 'kg'
-        inv=num(g('g42'+suffix)); duty=D(0); vat=D(0); fee=D(0); exempt=D(0); taxes=[]
+        name,q,unit=goods_line(g('g31name') if not suffix else c('g31'),c('eq'),c('g38')); raw=c('g44')
+        inv=num(c('g42')); duty=D(0); vat=D(0); fee=D(0); exempt=D(0); taxes=[]
         for j in range(8):
-            prefix='g47' if not suffix else 'g47'+suffix
-            typ=g(prefix+'type'+str(j)); val=g(prefix+'sum'+str(j)); status=g(prefix+'sp'+str(j))
+            def t(k): return re.sub(r'\s+',' ',page.get(f'g47{suffix}{k}{j}','')).replace(' )',')')
+            typ=t('type'); val=t('sum'); status=t('sp')
             if not typ or not val: continue
             v=num(val)
-            taxes.append(dict(code=typ,amount=str(v),status=status,rate=g(prefix+'rate'+str(j)),base=g(prefix+'base'+str(j))))
+            taxes.append(dict(code=typ,amount=str(v),status=status,rate=t('rate'),base=t('base')))
             if status=='ОО': exempt+=v
             elif status=='БН':
                 if typ=='20': duty+=v
                 elif typ=='29': vat+=v
-                elif typ=='10': fee+=v
-        match=re.search(r'ИНВ\s*№\s*(\S+)',raw)
-        rows.append(dict(net=g('g38'+suffix),gross=g('g35'+suffix),hs=hs,name=desc.split(' - ')[0].removeprefix('1: 1. '),qty=q,unit=unit,invoice=str(inv),rate=str(rate),duty=str(duty),vat=str(vat),fee=str(fee),exempt=str(exempt),cost=str(inv*rate+duty+fee),taxes=taxes,customs=g('g45'+suffix),invoice_ref=match.group(1) if match else '',raw=raw))
-    if len(rows)!=int(g('g5') or len(rows)): raise ValueError('Unsupported item count; manual review required')
-    return ref,dict(supplier=g('g2address'),receiver=g('g8address'),broker=g('g14name'),country=g('g15name'),source=Path(path).name,rows=rows),rows
+                elif typ in FEES: fee+=v
+        match=INVOICE.search(raw)
+        rows.append(dict(net=c('g38'),gross=c('g35'),hs=hs,name=name,qty=q,unit=unit,invoice=str(inv),rate=str(rate),duty=str(duty),vat=str(vat),fee=str(fee),exempt=str(exempt),cost=str(inv*rate+duty+fee),taxes=taxes,customs=c('g45'),invoice_ref=match.group(1) if match else '',raw=raw))
+    if len(rows)!=int(g('g5') or len(rows)): raise ValueError('ITEM_COUNT')
+    # НД = incomplete declaration: goods are released, the full declaration follows before this date.
+    due=re.search(r'полную\s+ГТД\s+до\s+(\d{2}\.\d{2}\.\d{4})',g('g50b'))
+    return ref,dict(supplier=g('g2address').strip('"'),receiver=g('g8address'),broker=g('g14name'),country=g('g15name'),source=Path(path).name,kind=g('g1a'),full_due=due.group(1) if due else '',rows=rows),rows
 
 
 def calculate_import(rows, extra='0', include_vat=False):

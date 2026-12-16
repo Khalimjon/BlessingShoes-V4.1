@@ -10,9 +10,9 @@
     "Омбор"
   ],
   "import": [
-    "Kirim / import",
-    "Приход / импорт",
-    "Кирим / импорт"
+    "Kirim",
+    "Приход",
+    "Кирим"
   ],
   "sale": [
     "Sotuv",
@@ -1348,5 +1348,460 @@
     "Deklaratsiya allaqachon bog‘langan",
     "Декларация уже связана",
     "Декларация аллақачон боғланган"
+  ],
+  "stats": [
+    "Statistika",
+    "Статистика",
+    "Статистика"
+  ],
+  "g_main": [
+    "Asosiy",
+    "Главное",
+    "Асосий"
+  ],
+  "g_goods": [
+    "Tovar harakati",
+    "Движение товара",
+    "Товар ҳаракати"
+  ],
+  "g_money": [
+    "Xarid va moliya",
+    "Закупки и финансы",
+    "Харид ва молия"
+  ],
+  "t_balance": [
+    "Qoldiq",
+    "Остатки",
+    "Қолдиқ"
+  ],
+  "t_invoices": [
+    "Invoyslar",
+    "Инвойсы",
+    "Инвойслар"
+  ],
+  "n_edit": [
+    "Nomini tahrirlash",
+    "Изменить название",
+    "Номини таҳрирлаш"
+  ],
+  "n_source": [
+    "Hujjatdagi nomi",
+    "Название в документе",
+    "Ҳужжатдаги номи"
+  ],
+  "n_hint": [
+    "Bo‘sh qoldirilgan maydonga avtomatik tarjima qo‘yiladi. Shu nomli barcha mahsulotlarga qo‘llanadi.",
+    "Для пустого поля используется автоматический перевод. Применяется ко всем товарам с этим названием.",
+    "Бўш қолдирилган майдонга автоматик таржима қўйилади. Шу номли барча маҳсулотларга қўлланади."
+  ],
+  "n_mln": [
+    "mln",
+    "млн",
+    "млн"
+  ],
+  "n_bln": [
+    "mlrd",
+    "млрд",
+    "млрд"
+  ],
+  "n_k": [
+    "ming",
+    "тыс.",
+    "минг"
+  ],
+  "c_title": [
+    "Korxona ma’lumotlari",
+    "Данные компании",
+    "Корхона маълумотлари"
+  ],
+  "c_hint": [
+    "Deklaratsiya va bank faylini tekshirishda ishlatiladi. Faqat shu kompyuterdagi bazada saqlanadi.",
+    "Используются при проверке деклараций и банковских файлов. Хранятся только в локальной базе.",
+    "Декларация ва банк файлини текширишда ишлатилади. Фақат шу компьютердаги базада сақланади."
+  ],
+  "c_tin": [
+    "STIR (9 raqam)",
+    "ИНН (9 цифр)",
+    "СТИР (9 рақам)"
+  ],
+  "c_account": [
+    "Bank hisob raqami (20 raqam)",
+    "Банковский счёт (20 цифр)",
+    "Банк ҳисоб рақами (20 рақам)"
+  ],
+  "c_locked": [
+    "Faol bo‘lmagan maydon tizim o‘zgaruvchisida (BLESSING_…) belgilangan.",
+    "Неактивное поле задано переменной среды (BLESSING_…).",
+    "Фаол бўлмаган майдон тизим ўзгарувчисида (BLESSING_…) белгиланган."
+  ],
+  "c_save": [
+    "Saqlash",
+    "Сохранить",
+    "Сақлаш"
+  ],
+  "COMPANY_FORMAT": [
+    "STIR 9 ta, hisob raqami 20 ta raqamdan iborat bo‘lishi kerak",
+    "ИНН должен содержать 9 цифр, счёт — 20",
+    "СТИР 9 та, ҳисоб рақами 20 та рақамдан иборат бўлиши керак"
+  ],
+  "TIN_NOT_SET": [
+    "Korxona STIRi kiritilmagan. Sozlamalar bo‘limida kiriting",
+    "Не указан ИНН компании. Укажите его в настройках",
+    "Корхона СТИРи киритилмаган. Созламалар бўлимида киритинг"
+  ],
+  "PDF_NO_FORM": [
+    "Bu PDF’da deklaratsiya maydonlari topilmadi (skaner yoki boshqa hujjat bo‘lishi mumkin). Qo‘lda kiriting",
+    "В этом PDF нет полей декларации (возможно, скан или другой документ). Введите вручную",
+    "Бу PDF’да декларация майдонлари топилмади (сканер ёки бошқа ҳужжат бўлиши мумкин). Қўлда киритинг"
+  ],
+  "ITEM_COUNT": [
+    "O‘qilgan mahsulotlar soni deklaratsiyadagi songa teng emas",
+    "Число прочитанных товаров не совпадает с декларацией",
+    "Ўқилган маҳсулотлар сони декларациядаги сонга тенг эмас"
+  ],
+  "W_INCOMPLETE": [
+    "To‘liqsiz deklaratsiya (НД). To‘liq deklaratsiya topshirish muddati: {x}. To‘liq deklaratsiyani keyin kirim qilsangiz, avval bu kirimni bekor qiling — aks holda tovar ikki marta hisoblanadi.",
+    "Неполная декларация (НД). Срок подачи полной: {x}. Перед проведением полной декларации отмените этот приход — иначе товар будет учтён дважды.",
+    "Тўлиқсиз декларация (НД). Тўлиқ декларация топшириш муддати: {x}. Тўлиқ декларацияни кейин кирим қилсангиз, аввал бу киримни бекор қилинг — акс ҳолда товар икки марта ҳисобланади."
+  ],
+  "W_FEE12": [
+    "12-kodli to‘lov ({x} UZS) deklaratsiyaning yakuniy jadvalida ko‘rsatilmagan. U yig‘im sifatida tannarxga qo‘shildi.",
+    "Платёж с кодом 12 ({x} UZS) не указан в итоговой таблице декларации. Он включён в себестоимость как сбор.",
+    "12-кодли тўлов ({x} UZS) декларациянинг якуний жадвалида кўрсатилмаган. У йиғим сифатида таннархга қўшилди."
+  ],
+  "W_SAME_INVOICE": [
+    "Shu invoys bo‘yicha boshqa deklaratsiya ham bor: {x}. Tovar ikki marta kirim bo‘lmasligini tekshiring.",
+    "По этому инвойсу есть другая декларация: {x}. Проверьте, чтобы товар не был оприходован дважды.",
+    "Шу инвойс бўйича бошқа декларация ҳам бор: {x}. Товар икки марта кирим бўлмаслигини текширинг."
+  ],
+  "u_title": [
+    "Deklaratsiyalarni yuklash",
+    "Загрузка деклараций",
+    "Декларацияларни юклаш"
+  ],
+  "u_drop": [
+    "PDF deklaratsiyalarni shu yerga tashlang",
+    "Перетащите сюда PDF-декларации",
+    "PDF декларацияларни шу ерга ташланг"
+  ],
+  "u_hint": [
+    "Bir nechta faylni birdan yuklash mumkin. Har biri qoralama bo‘lib saqlanadi, omborga faqat siz tasdiqlagach kiradi.",
+    "Можно загрузить несколько файлов сразу. Каждый сохраняется как черновик и попадает на склад только после подтверждения.",
+    "Бир нечта файлни бирдан юклаш мумкин. Ҳар бири қоралама бўлиб сақланади, омборга фақат сиз тасдиқлагач киради."
+  ],
+  "u_manual": [
+    "Qo‘lda yoki Excel orqali kirim",
+    "Приход вручную или из Excel",
+    "Қўлда ёки Excel орқали кирим"
+  ],
+  "u_file": [
+    "Fayl",
+    "Файл",
+    "Файл"
+  ],
+  "u_wait": [
+    "O‘qilmoqda…",
+    "Чтение…",
+    "Ўқилмоқда…"
+  ],
+  "u_items": [
+    "ta mahsulot",
+    "поз.",
+    "та маҳсулот"
+  ],
+  "u_approve": [
+    "Omborga kirim qilish",
+    "Оприходовать на склад",
+    "Омборга кирим қилиш"
+  ],
+  "u_later": [
+    "Keyinroq",
+    "Позже",
+    "Кейинроқ"
+  ],
+  "u_discard": [
+    "Qoralamani o‘chirish",
+    "Удалить черновик",
+    "Қораламани ўчириш"
+  ],
+  "u_received": [
+    "Kirim qilingan",
+    "Оприходовано",
+    "Кирим қилинган"
+  ],
+  "d_im": [
+    "Import (ИМ 40)",
+    "Импорт (ИМ 40)",
+    "Импорт (ИМ 40)"
+  ],
+  "d_nd": [
+    "To‘liqsiz (НД 40)",
+    "Неполная (НД 40)",
+    "Тўлиқсиз (НД 40)"
+  ],
+  "d_manual": [
+    "Qo‘lda kirim",
+    "Ручной приход",
+    "Қўлда кирим"
+  ],
+  "d_due": [
+    "To‘liq deklaratsiya muddati",
+    "Срок полной декларации",
+    "Тўлиқ декларация муддати"
+  ],
+  "d_receiver": [
+    "Qabul qiluvchi",
+    "Получатель",
+    "Қабул қилувчи"
+  ],
+  "d_broker": [
+    "Deklarant",
+    "Декларант",
+    "Декларант"
+  ],
+  "d_active": [
+    "Omborda",
+    "Проведён",
+    "Омборда"
+  ],
+  "x_10": [
+    "Rasmiylashtirish yig‘imi",
+    "Сбор за оформление",
+    "Расмийлаштириш йиғими"
+  ],
+  "x_12": [
+    "Boshqa yig‘im",
+    "Прочий сбор",
+    "Бошқа йиғим"
+  ],
+  "x_20": [
+    "Boj",
+    "Пошлина",
+    "Бож"
+  ],
+  "x_29": [
+    "QQS",
+    "НДС",
+    "ҚҚС"
+  ],
+  "x_paid": [
+    "To‘lanadi",
+    "К оплате",
+    "Тўланади"
+  ],
+  "x_free": [
+    "Imtiyoz (to‘lanmaydi)",
+    "Льгота (без оплаты)",
+    "Имтиёз (тўланмайди)"
+  ],
+  "u_kg": [
+    "kg",
+    "кг",
+    "кг"
+  ],
+  "u_m²": [
+    "m²",
+    "м²",
+    "м²"
+  ],
+  "u_m": [
+    "m",
+    "м",
+    "м"
+  ],
+  "u_pcs": [
+    "dona",
+    "шт",
+    "дона"
+  ],
+  "u_pair": [
+    "juft",
+    "пара",
+    "жуфт"
+  ],
+  "u_roll": [
+    "rulon",
+    "рулон",
+    "рулон"
+  ],
+  "u_set": [
+    "to‘plam",
+    "комплект",
+    "тўплам"
+  ],
+  "u_yd": [
+    "yard",
+    "ярд",
+    "ярд"
+  ],
+  "u_l": [
+    "l",
+    "л",
+    "л"
+  ],
+  "u_t": [
+    "t",
+    "т",
+    "т"
+  ],
+  "st_r30": [
+    "30 kun",
+    "30 дней",
+    "30 кун"
+  ],
+  "st_r90": [
+    "90 kun",
+    "90 дней",
+    "90 кун"
+  ],
+  "st_ryear": [
+    "Shu yil",
+    "Этот год",
+    "Шу йил"
+  ],
+  "st_rall": [
+    "Barchasi",
+    "Всё время",
+    "Барчаси"
+  ],
+  "st_table": [
+    "Jadval ko‘rinishi",
+    "Показать таблицей",
+    "Жадвал кўриниши"
+  ],
+  "st_vs": [
+    "oldingi davrga nisbatan",
+    "к предыдущему периоду",
+    "олдинги даврга нисбатан"
+  ],
+  "st_revenue": [
+    "Sotuv tushumi",
+    "Выручка",
+    "Сотув тушуми"
+  ],
+  "st_stock": [
+    "Joriy ombor qiymati",
+    "Текущая стоимость склада",
+    "Жорий омбор қиймати"
+  ],
+  "st_cover": [
+    "Zaxira taxminan {x} kunga yetadi",
+    "Запаса хватит примерно на {x} дн.",
+    "Захира тахминан {x} кунга етади"
+  ],
+  "st_nocover": [
+    "Bu davrda sarf bo‘lmagan",
+    "В этом периоде не было расхода",
+    "Бу даврда сарф бўлмаган"
+  ],
+  "st_import": [
+    "Import (invoys)",
+    "Импорт (инвойс)",
+    "Импорт (инвойс)"
+  ],
+  "st_decl": [
+    "Deklaratsiyalar",
+    "Деклараций",
+    "Декларациялар"
+  ],
+  "st_burden": [
+    "Bojxona yuki",
+    "Таможенная нагрузка",
+    "Божхона юки"
+  ],
+  "st_exempt": [
+    "Imtiyoz tufayli tejalgan",
+    "Сэкономлено по льготам",
+    "Имтиёз туфайли тежалган"
+  ],
+  "st_sales": [
+    "Sotuv va yalpi foyda",
+    "Продажи и валовая прибыль",
+    "Сотув ва ялпи фойда"
+  ],
+  "st_imports": [
+    "Import qiymati va bojxona to‘lovlari",
+    "Стоимость импорта и таможенные платежи",
+    "Импорт қиймати ва божхона тўловлари"
+  ],
+  "st_goods": [
+    "Tovar qiymati",
+    "Стоимость товара",
+    "Товар қиймати"
+  ],
+  "st_stockby": [
+    "Ombor qiymati mahsulotlar bo‘yicha",
+    "Стоимость склада по товарам",
+    "Омбор қиймати маҳсулотлар бўйича"
+  ],
+  "st_other": [
+    "Boshqalar",
+    "Прочие",
+    "Бошқалар"
+  ],
+  "st_ages": [
+    "Zaxira yoshi",
+    "Возраст запасов",
+    "Захира ёши"
+  ],
+  "st_ages_hint": [
+    "Omborda qancha vaqtdan beri turgan tovar qiymati (UZS).",
+    "Стоимость товара по времени нахождения на складе (UZS).",
+    "Омборда қанча вақтдан бери турган товар қиймати (UZS)."
+  ],
+  "st_days": [
+    "kun",
+    "дн.",
+    "кун"
+  ],
+  "st_prices": [
+    "Import narxlari o‘zgarishi",
+    "Изменение импортных цен",
+    "Импорт нархлари ўзгариши"
+  ],
+  "st_prices_hint": [
+    "Davrdagi birinchi va oxirgi deklaratsiya bo‘yicha birlik narxi.",
+    "Цена единицы по первой и последней декларации периода.",
+    "Даврдаги биринчи ва охирги декларация бўйича бирлик нархи."
+  ],
+  "st_usd": [
+    "Jami (USD)",
+    "Всего (USD)",
+    "Жами (USD)"
+  ],
+  "st_first": [
+    "Birinchi narx (USD)",
+    "Первая цена (USD)",
+    "Биринчи нарх (USD)"
+  ],
+  "st_last": [
+    "Oxirgi narx (USD)",
+    "Последняя цена (USD)",
+    "Охирги нарх (USD)"
+  ],
+  "st_change": [
+    "O‘zgarish",
+    "Изменение",
+    "Ўзгариш"
+  ],
+  "st_top": [
+    "Eng foydali mahsulotlar",
+    "Самые прибыльные товары",
+    "Энг фойдали маҳсулотлар"
+  ],
+  "st_hs": [
+    "TN VED bo‘yicha bojxona yuki",
+    "Таможенная нагрузка по ТН ВЭД",
+    "ТН ВЭД бўйича божхона юки"
+  ],
+  "td_tin": [
+    "Korxona STIRi kiritilmagan — deklaratsiya yuklash ishlamaydi",
+    "Не указан ИНН компании — загрузка деклараций не работает",
+    "Корхона СТИРи киритилмаган — декларация юклаш ишламайди"
+  ],
+  "td_drafts": [
+    "Tasdiqlanmagan qoralamalar: {x}",
+    "Неподтверждённых черновиков: {x}",
+    "Тасдиқланмаган қораламалар: {x}"
   ]
 }

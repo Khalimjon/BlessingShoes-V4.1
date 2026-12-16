@@ -8,9 +8,25 @@ import analytics
 import performance
 import supply
 import logistics
+import names
+import stats
 ROOT=Path(os.getenv('LOCALAPPDATA',str(Path.home())))/'BlessingShoes'; ROOT.mkdir(parents=True,exist_ok=True)
 HERE=Path(__file__).resolve().parent
 TOKEN=secrets.token_hex(24)
+ENV=dict(tin=guard.TIN,account=finance.ACCOUNT)
+def company(db):
+ # Company identifiers: environment variables win, otherwise the ones saved in Settings.
+ db.execute('CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL)')
+ saved={r['key']:r['value'] for r in db.execute('SELECT * FROM settings')}
+ guard.TIN=ENV['tin'] or saved.get('tin','');finance.ACCOUNT=ENV['account'] or saved.get('account','')
+def company_save(db,a):
+ tin,account=(str(a.get(k,'')).replace(' ','') for k in ('tin','account'))
+ if tin and not (tin.isascii() and tin.isdigit() and len(tin)==9) or account and not (account.isascii() and account.isdigit() and len(account)==20):raise ValueError('COMPANY_FORMAT')
+ with db:db.executemany('INSERT OR REPLACE INTO settings VALUES(?,?)',[('tin',tin),('account',account)])
+ return True
+def reviewed_draft(db,body):
+ # A draft together with what the reviewer needs: warnings and translated names.
+ return {**body,'warnings':guard.warnings(db,body),'names':names.translate(db,{r['name'] for r in body['rows']})}
 class Handler(BaseHTTPRequestHandler):
  def send(self,data,typ='application/json',status=200,filename=None):
   if not isinstance(data,bytes):data=json.dumps(data,ensure_ascii=False).encode()
@@ -18,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
   if filename:self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
   self.end_headers();self.wfile.write(data)
  def do_GET(self):
-  files={'/':'index.html','/ui.js':'ui.js','/supply_ui.js':'supply_ui.js','/logistics_ui.js':'logistics_ui.js','/finance_ui.js':'finance_ui.js','/style.css':'style.css','/translations.json':'translations.json'}
+  files={'/':'index.html','/ui.js':'ui.js','/supply_ui.js':'supply_ui.js','/logistics_ui.js':'logistics_ui.js','/finance_ui.js':'finance_ui.js','/stats_ui.js':'stats_ui.js','/style.css':'style.css','/translations.json':'translations.json'}
   if self.path in files:
    f=files[self.path];data=(HERE/f).read_bytes();self.send(data,{'html':'text/html; charset=utf-8','js':'application/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]]);return
   if self.path=='/token':self.send({'token':TOKEN});return
@@ -27,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
   if self.headers.get('X-Token')!=TOKEN or self.headers.get('Origin') not in (None,f'http://127.0.0.1:{self.server.server_port}'):self.send({'error':'Forbidden'},status=403);return
   s=None
   try:
-   n=int(self.headers.get('Content-Length',0));assert 0<n<50_000_000,'File too large';a=json.loads(self.rfile.read(n));s=Store(ROOT/'warehouse.sqlite3');db=s.db;guard.setup(db);k=self.path[5:]
+   n=int(self.headers.get('Content-Length',0));assert 0<n<50_000_000,'File too large';a=json.loads(self.rfile.read(n));s=Store(ROOT/'warehouse.sqlite3');db=s.db;guard.setup(db);names.setup(db);company(db);k=self.path[5:]
    if k.startswith('logistics_'):result=logistics.action(db,k,a)
    elif k.startswith('supply_'):result=supply.action(db,k,a)
    elif k.startswith('bank_'):
@@ -37,8 +53,14 @@ class Handler(BaseHTTPRequestHandler):
     elif k=='bank_reconciliation':result=performance.reconcile(db)
     elif k=='bank_link':result=performance.link(db,a)
     else:result=analytics.action(db,k,a)
+   elif k=='stats':result=stats.report(db,a)
+   elif k=='stats_export':self.send(stats.export(db,a,lambda x:names.translate(db,x),int(a.get('lang',0))),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',filename='statistics.xlsx');return
+   elif k=='name_get':result=names.entry(db,a['source'])
+   elif k=='name_save':result=names.save(db,a['source'],a['values'])
+   elif k=='company_save':result=company_save(db,a)
    elif k=='state':
-    result=dict(stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
+    result=dict(company=dict(tin=guard.TIN,account=finance.ACCOUNT,locked=[k for k in ENV if ENV[k]]),stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
+    result['names']=names.translate(db,{p['name'] for p in result['stock']}|{x['name'] for d in result['docs'] for x in json.loads(d['meta']).get('approved_rows') or [] if x.get('name')})
    elif k=='product':result=s.product(*(a[x] for x in ['sku','name','hs','unit']))
    elif k=='sale':result=s.sale(a['product'],a['qty'],a['revenue'],a['note'])
    elif k=='process':result=s.process(a['name'],a['inputs'],a['outputs'],a['extra'])
@@ -47,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
     with db:db.execute('INSERT OR REPLACE INTO recipes VALUES(?,?)',(a['name'],json.dumps([a['inputs'],a['outputs'],a['extra']])))
     result=True
    elif k=='calculate':result=calculate_import(a['rows'],a.get('extra','0'),a.get('include_vat',False))
-   elif k=='draft_load':result=guard.get(db,a['id'])
+   elif k=='draft_load':result=reviewed_draft(db,guard.get(db,a['id']))
    elif k=='draft_delete':
     b=guard.get(db,a['id'])
     with db:db.execute("UPDATE drafts SET stage='discarded' WHERE id=?",(a['id'],));guard.audit(db,'draft_deleted',b['ref'])
@@ -77,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
     result=True
    elif k=='pdf':
     with tempfile.TemporaryDirectory() as d:
-     p=Path(d)/'document.pdf';p.write_bytes(base64.b64decode(a['data']));ref,meta,rows=read_pdf(p);meta['source']=a['name'];guard.validate_pdf(p,ref,meta,rows);result=guard.create(db,dict(ref=ref,meta=meta,rows=rows))
+     p=Path(d)/'document.pdf';p.write_bytes(base64.b64decode(a['data']));ref,meta,rows=read_pdf(p);meta['source']=a['name'];guard.validate_pdf(p,ref,meta,rows);result=reviewed_draft(db,guard.create(db,dict(ref=ref,meta=meta,rows=rows)))
    elif k=='xlsx':
     from openpyxl import load_workbook
     w=load_workbook(io.BytesIO(base64.b64decode(a['data'])),read_only=True,data_only=True);it=w.active.values;h=list(next(it));keys=['sku','name','hs','unit','qty','cost_uzs'];idx=[h.index(x) for x in keys];rows=[]
@@ -91,8 +113,9 @@ class Handler(BaseHTTPRequestHandler):
     from openpyxl import Workbook
     w=Workbook();w.active.append(['sku','name','hs','unit','qty','cost_uzs']);
     if k=='export':
-     w.active.cell(1,7,'status')
-     for r in guard.filtered(s,a.get('filter','active')):w.active.append([r['sku'],r['name'],r['hs'],r['unit'],r['q']/1e6,r['value']/100,r['status']])
+     # 'name' stays as stored so the file can be imported back; the translation is a separate column.
+     w.active.cell(1,7,'status');w.active.cell(1,8,'name_translated');found=guard.filtered(s,a.get('filter','active'));local=names.translate(db,{r['name'] for r in found})
+     for r in found:w.active.append([r['sku'],r['name'],r['hs'],r['unit'],r['q']/1e6,r['value']/100,r['status'],local[r['name']][int(a.get('lang',0))]])
     b=io.BytesIO();w.save(b);self.send(b.getvalue(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',filename=k+'.xlsx');return
    elif k=='backup':
     with tempfile.TemporaryDirectory() as d:
@@ -105,9 +128,9 @@ class Handler(BaseHTTPRequestHandler):
    if s:s.db.close()
 if __name__=='__main__':
  # Preserve a pre-migration copy of the existing database, once per upgrade.
- dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_1.sqlite3'
+ dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_2.sqlite3'
  if dbpath.exists() and not backup.exists():
   store=Store(dbpath)
   try:store.backup(backup)
   finally:store.db.close()
- server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.1 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()
+ server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.2 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()
