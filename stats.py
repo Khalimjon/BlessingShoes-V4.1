@@ -28,7 +28,7 @@ def import_lines(db):
     return out
 
 def sale_lines(db):
-    return [dict(r) for r in db.execute('''SELECT o.id, substr(o.created,1,10) date, o.revenue, o.cost, p.name, p.unit, -SUM(m.q)/1e6 qty
+    return [dict(r) for r in db.execute('''SELECT o.id, substr(o.created,1,10) date, o.revenue, o.cost, COALESCE(o.expense,0) expense, COALESCE(o.tax,0) tax, o.tax IS NULL untaxed, p.name, p.unit, -SUM(m.q)/1e6 qty
         FROM ops o JOIN movements m ON m.op=o.id JOIN lots l ON l.id=m.lot JOIN products p ON p.id=l.product WHERE o.kind='sale' GROUP BY o.id ORDER BY o.created''')]
 
 def total(rows, *keys): return {k: sum(r[k] for r in rows) for k in keys}
@@ -52,8 +52,9 @@ def report(db, a):
     def within(rows, lo, hi): return [r for r in rows if lo.isoformat() <= r['date'] <= hi.isoformat()]
     def headline(lo, hi):
         s, i = within(sales, lo, hi), within(imports, lo, hi)
-        v = {**total(s, 'revenue', 'cost'), **total(i, 'usd', 'exempt', *PARTS)}
-        return dict(v, gross=v['revenue'] - v['cost'], sales=len(s), customs=v['duty'] + v['vat'] + v['fee'], declarations=len({r['doc'] for r in i}))
+        v = {**total(s, 'revenue', 'cost', 'expense', 'tax', 'untaxed'), **total(i, 'usd', 'exempt', *PARTS)}
+        gross = v['revenue'] - v['cost']
+        return dict(v, gross=gross, net=gross - v['expense'] - v['tax'], sales=len(s), customs=v['duty'] + v['vat'] + v['fee'], declarations=len({r['doc'] for r in i}))
     days = (last - first).days + 1
     now = headline(first, last)
     # An open-ended period has nothing to compare with.
@@ -115,7 +116,7 @@ def export(db, a, names, lang):
                 elif isinstance(c.value, float): c.number_format = '#,##0.00'
     n = r['now']; p = r['previous'] or {}
     sheet('Summary', ['Indicator', r['start'] + ' - ' + r['end'], 'Previous period'],
-          [[label, n[k] / d, p[k] / d if p else None] for label, k, d in [('Sales, UZS', 'revenue', 100), ('Cost of sales, UZS', 'cost', 100), ('Gross profit, UZS', 'gross', 100), ('Sales count', 'sales', 1),
+          [[label, n[k] / d, p[k] / d if p else None] for label, k, d in [('Sales, UZS', 'revenue', 100), ('Cost of sales, UZS', 'cost', 100), ('Gross profit, UZS', 'gross', 100), ('Selling expenses, UZS', 'expense', 100), ('Profit tax, UZS', 'tax', 100), ('Net profit from sales, UZS', 'net', 100), ('Sales count', 'sales', 1),
            ('Import, USD', 'usd', 100), ('Import, UZS', 'goods', 100), ('Duty, UZS', 'duty', 100), ('VAT, UZS', 'vat', 100), ('Fees, UZS', 'fee', 100), ('Exemptions, UZS', 'exempt', 100), ('Declarations', 'declarations', 1)]]
           + [['Stock value now, UZS', r['stock_value'] / 100, None]])
     sheet('Trend', ['Period', 'Sales', 'Gross profit', 'Import goods', 'Duty', 'VAT', 'Fees'], [[t['key'], *(t[k] / 100 for k in ('revenue', 'gross', *PARTS))] for t in r['trend']])

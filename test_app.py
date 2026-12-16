@@ -96,6 +96,16 @@ class Database(unittest.TestCase):
         feb = stats.report(self.db, dict(start='2026-02-01', end='2026-02-28')); self.assertEqual((feb['now']['usd'], feb['now']['sales'], len(feb['trend'])), (1000, 0, 28))
         with self.assertRaisesRegex(ValueError, 'BAD_PERIOD'): stats.report(self.db, dict(start='2026-03-01', end='2026-02-01'))
         self.assertTrue(stats.export(self.db, {}, lambda x: names.translate(self.db, x), 0).startswith(b'PK'))
+    def test_sale_price_and_profit_tax(self):
+        self.receive('30009/02.02.2026/1')  # 10 kg, landed cost 125.00
+        q = self.s.quote(1, '10', '75', '', '5', '15')
+        self.assertEqual(q, dict(cost=12500, expense=7500, base=20000, suggested=21000, revenue=21000, profit=1000, tax=150, net=850))
+        loss = self.s.quote(1, '10', '75', '190', '5', '15'); self.assertEqual((loss['profit'], loss['tax'], loss['net'], loss['suggested']), (-1000, 0, -1000, 21000))
+        self.assertEqual(self.s.stock()[0]['q'], 10_000_000)  # a quote moves nothing
+        with self.assertRaisesRegex(ValueError, 'INSUFFICIENT_STOCK'): self.s.quote(1, '11')
+        self.s.sale(1, '4', '', '', '30', '5', '15'); self.s.sale(1, '6', '100', '', '0', '5', '15')
+        self.assertEqual([tuple(r) for r in self.db.execute("SELECT revenue,cost,expense,tax FROM ops WHERE kind='sale'")], [(8400, 5000, 3000, 60), (10000, 7500, 0, 375)])
+        n = stats.report(self.db, {})['now']; self.assertEqual((n['gross'], n['expense'], n['tax'], n['net'], n['untaxed']), (5900, 3000, 435, 2465, 0))
     def test_names(self):
         self.assertEqual(names.translate(self.db, ['Каблук', 'EVA 5mm', 'Неизвестно']), {'Каблук': ['Poshna', 'Каблук', 'Пошна'], 'EVA 5mm': ['EVA 5mm'] * 3, 'Неизвестно': ['Неизвестно'] * 3})
         names.save(self.db, 'Неизвестно', ['Yo‘l, e’lon', '', '']); self.assertEqual(names.translate(self.db, ['Неизвестно'])['Неизвестно'], ['Yo‘l, e’lon', 'Неизвестно', 'Йўл, эълон'])
