@@ -1,5 +1,5 @@
 import json,re,hashlib,secrets
-from core import num,money,qty,now,calculate_import
+from core import num,money,qty,now,calculate_import,pdf_pages,FEES,INVOICE
 import os
 TIN=os.getenv('BLESSING_TIN','').strip()
 def setup(db):
@@ -47,26 +47,47 @@ def prior_product(db,ref,r,index):
 def audit(db,action,ref,note=''):
  db.execute('INSERT INTO audit(created,action,ref,note) VALUES(?,?,?,?)',(now(),action,ref,note))
 def validate_pdf(path,ref,meta,rows):
- from pypdf import PdfReader
- f=PdfReader(path).get_fields() or {}
- def g(k):return str(f.get(k,{}).get('/V','') or '').strip()
+ pages=pdf_pages(path);f=pages[0]
+ def g(k):return f.get(k,'')
+ if not TIN:raise ValueError('TIN_NOT_SET')
  if TIN not in re.findall(r'\b\d{9}\b',g('g8code2')+' '+g('g8code1')) or 'BLESSING SHOES' not in g('g8address').upper():raise ValueError('WRONG_COMPANY')
- if not re.fullmatch(r'\d{5}/\d{2}\.\d{2}\.\d{4}/\d+',ref) or g('g1a')!='ИМ' or g('g1b')!='40' or g('g22a')!='840':raise ValueError('INVALID_PDF')
+ # ИМ = full import declaration, НД = incomplete one (the goods are already released).
+ if not re.fullmatch(r'\d{5}/\d{2}\.\d{2}\.\d{4}/\d+',ref) or g('g1a') not in ('ИМ','НД') or g('g1b')!='40' or g('g22a')!='840':raise ValueError('INVALID_PDF')
  if len(rows)!=int(g('g5')) or sum(num(r['invoice']) for r in rows)!=num(g('g22b')):raise ValueError('TOTAL_MISMATCH')
  totals={}
  for r in rows:
   qty(r['qty'])
   if not re.fullmatch(r'\d{10}',r['hs']) or num(r['rate'])<=0:raise ValueError('INVALID_PDF')
   for x in r['taxes']:
-   if x['code'] not in ('10','20','29') or x['status'] not in ('БН','ОО'):raise ValueError('UNKNOWN_TAX')
+   if x['code'] not in ('20','29',*FEES) or x['status'] not in ('БН','ОО'):raise ValueError('UNKNOWN_TAX')
    k=(x['code'],x['status']=='ОО');totals[k]=totals.get(k,0)+money(x['amount'])
  summary={}
  for i in range(30):
   code=g('paymno'+str(i));amount=g('paymsum'+str(i))
   if code and amount:
    k=(code,bool(g('oo'+str(i))));summary[k]=summary.get(k,0)+money(amount)
- if not summary or totals!=summary:raise ValueError('TAX_MISMATCH')
+ # The printed summary never lists charge 12, so it cannot be cross-checked there.
+ unlisted={k for k in totals if k[0]=='12' and k not in summary}
+ if not summary or {k:v for k,v in totals.items() if k not in unlisted}!=summary:raise ValueError('TAX_MISMATCH')
  meta.update(tin=TIN,validated=True,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+def invoices(meta,rows):
+ supplier=' '.join(re.findall(r'\w+',meta.get('supplier','').upper()))
+ return {(supplier,*m.groups()) for r in rows for m in [INVOICE.search(r.get('raw',''))] if m}
+def warnings(db,body):
+ """Things the reviewer must decide on; none of them blocks the receipt."""
+ meta,rows=body['meta'],body['rows'];out=[]
+ if meta.get('kind')=='НД':out.append(['W_INCOMPLETE',meta.get('full_due') or '—'])
+ other=sum(num(x['amount']) for r in rows for x in r.get('taxes',[]) if x['code']=='12' and x['status']=='БН')
+ if other:out.append(['W_FEE12',str(other)])
+ mine=invoices(meta,rows);same=[]
+ for d in db.execute('SELECT * FROM docs WHERE id NOT IN (SELECT doc FROM cancellations)'):
+  m=json.loads(d['meta'])
+  if mine&invoices(m,m.get('approved_rows') or []):same.append(d['logical_ref'] or d['ref'])
+ for d in db.execute("SELECT ref,body FROM drafts WHERE stage='draft' AND ref<>?",(body['ref'],)):
+  b=json.loads(d['body'])
+  if mine&invoices(b['meta'],b['rows']):same.append(d['ref'])
+ if same:out.append(['W_SAME_INVOICE',', '.join(same)])
+ return out
 def duplicate(db,ref):
  if db.execute('SELECT 1 FROM docs d LEFT JOIN cancellations c ON c.doc=d.id WHERE c.doc IS NULL AND COALESCE(d.logical_ref,d.ref)=?',(norm(ref),)).fetchone():raise ValueError('DUPLICATE')
 def create(db,body):

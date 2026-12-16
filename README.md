@@ -1,4 +1,4 @@
-# BlessingShoes V4.1
+# BlessingShoes V4.2
 
 A local Windows inventory, invoice and customs management app.
 
@@ -7,7 +7,8 @@ Back up your existing database before running another version. The database live
 `%LOCALAPPDATA%/BlessingShoes/` and is not included. Test with a separate database copy.
 
 The public edition does not ship real company identifiers, files, or records.
-For bank/customs validation, set the following variables locally before running the app:
+For bank/customs validation enter the company TIN and bank account in Settings (stored only in the
+local database), or set these variables before running the app; the variables take priority:
 
 - `BLESSING_BANK_ACCOUNT`: bank account number
 - `BLESSING_TIN`: company taxpayer number (9 digits)
@@ -22,3 +23,5 @@ START.bat
 
 Do not put real values, bank statements, invoices, or customs declarations in this repository.
 See README_V4_1.txt for release notes.
+
+V4.2: `README_V4_2.txt`. Tests: `python -m unittest test_app`.
