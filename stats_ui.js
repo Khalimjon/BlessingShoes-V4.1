@@ -72,6 +72,8 @@ function statsPage(){
  <div class="cards six">
  ${money('revenue',d,{label:'st_revenue',ico:'sale',note:`${t('p_sales_count')}: ${n.sales}`})}
  ${money('gross',d,{label:'profit',ico:'profit',note:`${t('p_margin')}: ${percent(margin)}`})}
+ ${money('tax',d,{label:'sl_tax',good:null,ico:'docs',note:n.untaxed?t('st_untaxed').replace('{x}',n.untaxed):''})}
+ ${money('net',d,{label:'st_net',ico:'profit',note:`${t('sl_expense')}: ${short(n.expense/100)} UZS`})}
  ${tile('st_stock',short(d.stock_value/100)+' UZS',{full:uzs(d.stock_value)+' UZS',ico:'stock',note:d.cover===null?t('st_nocover'):t('st_cover').replace('{x}',fmt(d.cover))})}
  ${tile('st_import',short(n.usd/100)+' USD',{full:uzs(n.usd)+' USD',delta:change(d,'usd'),good:null,ico:'import',note:`${t('st_decl')}: ${n.declarations}`})}
  ${money('customs',d,{label:'tax_total',good:null,ico:'docs',note:`${t('st_burden')}: ${percent(burden)}`})}

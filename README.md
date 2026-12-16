@@ -1,4 +1,4 @@
-# BlessingShoes V4.2
+# BlessingShoes V4.3
 
 A local Windows inventory, invoice and customs management app.
 
@@ -24,4 +24,4 @@ START.bat
 Do not put real values, bank statements, invoices, or customs declarations in this repository.
 See README_V4_1.txt for release notes.
 
-V4.2: `README_V4_2.txt`. Tests: `python -m unittest test_app`.
+V4.2: `README_V4_2.txt`. V4.3: sale price = (landed cost + selling expenses) + markup (5% by default), profit tax (15% by default) is taken from the profit only; both rates are in Settings. Earlier sales are kept without tax. Tests: `python -m unittest test_app`.

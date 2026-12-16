@@ -24,6 +24,15 @@ def company_save(db,a):
  if tin and not (tin.isascii() and tin.isdigit() and len(tin)==9) or account and not (account.isascii() and account.isdigit() and len(account)==20):raise ValueError('COMPANY_FORMAT')
  with db:db.executemany('INSERT OR REPLACE INTO settings VALUES(?,?)',[('tin',tin),('account',account)])
  return True
+def pricing(db):
+ saved={r['key']:r['value'] for r in db.execute("SELECT * FROM settings WHERE key IN ('markup','tax')")}
+ return dict(markup=saved.get('markup','5'),tax=saved.get('tax','15'))
+def pricing_save(db,a):
+ try:markup,tax=num(a['markup']),num(a['tax'])
+ except (ArithmeticError,ValueError):raise ValueError('PRICING_FORMAT')
+ if markup>1000 or tax>100:raise ValueError('PRICING_FORMAT')
+ with db:db.executemany('INSERT OR REPLACE INTO settings VALUES(?,?)',[('markup',str(markup)),('tax',str(tax))])
+ return True
 def reviewed_draft(db,body):
  # A draft together with what the reviewer needs: warnings and translated names.
  return {**body,'warnings':guard.warnings(db,body),'names':names.translate(db,{r['name'] for r in body['rows']})}
@@ -58,11 +67,13 @@ class Handler(BaseHTTPRequestHandler):
    elif k=='name_get':result=names.entry(db,a['source'])
    elif k=='name_save':result=names.save(db,a['source'],a['values'])
    elif k=='company_save':result=company_save(db,a)
+   elif k=='pricing_save':result=pricing_save(db,a)
    elif k=='state':
-    result=dict(company=dict(tin=guard.TIN,account=finance.ACCOUNT,locked=[k for k in ENV if ENV[k]]),stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
+    result=dict(company=dict(tin=guard.TIN,account=finance.ACCOUNT,locked=[k for k in ENV if ENV[k]]),pricing=pricing(db),stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
     result['names']=names.translate(db,{p['name'] for p in result['stock']}|{x['name'] for d in result['docs'] for x in json.loads(d['meta']).get('approved_rows') or [] if x.get('name')})
    elif k=='product':result=s.product(*(a[x] for x in ['sku','name','hs','unit']))
-   elif k=='sale':result=s.sale(a['product'],a['qty'],a['revenue'],a['note'])
+   elif k=='sale':result=s.sale(a['product'],a['qty'],a['revenue'],a['note'],a.get('expense','0'),**pricing(db))
+   elif k=='sale_quote':result=s.quote(a['product'],a['qty'],a.get('expense','0'),a.get('revenue',''),**pricing(db))
    elif k=='process':result=s.process(a['name'],a['inputs'],a['outputs'],a['extra'])
    elif k=='recipe':
     if not a['name'].strip():raise ValueError('Name required')
@@ -128,9 +139,9 @@ class Handler(BaseHTTPRequestHandler):
    if s:s.db.close()
 if __name__=='__main__':
  # Preserve a pre-migration copy of the existing database, once per upgrade.
- dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_2.sqlite3'
+ dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_3.sqlite3'
  if dbpath.exists() and not backup.exists():
   store=Store(dbpath)
   try:store.backup(backup)
   finally:store.db.close()
- server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.2 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()
+ server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.3 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()

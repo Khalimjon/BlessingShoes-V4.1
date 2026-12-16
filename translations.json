@@ -1803,5 +1803,95 @@
     "Tasdiqlanmagan qoralamalar: {x}",
     "Неподтверждённых черновиков: {x}",
     "Тасдиқланмаган қораламалар: {x}"
+  ],
+  "sl_expense": [
+    "Sotuv xarajatlari (UZS)",
+    "Расходы на продажу (UZS)",
+    "Сотув харажатлари (UZS)"
+  ],
+  "sl_hint": [
+    "Mahsulot va miqdorni kiriting — narx avtomatik hisoblanadi. Xarajatlarga transport, yuk tushirish, ish haqi va boshqalarni kiriting.",
+    "Укажите товар и количество — цена рассчитается автоматически. В расходы включите транспорт, разгрузку, зарплату и прочее.",
+    "Маҳсулот ва миқдорни киритинг — нарх автоматик ҳисобланади. Харажатларга транспорт, юк тушириш, иш ҳақи ва бошқаларни киритинг."
+  ],
+  "sl_cost": [
+    "Tannarx",
+    "Себестоимость",
+    "Таннарх"
+  ],
+  "sl_profit": [
+    "Daromadimiz",
+    "Наш доход",
+    "Даромадимиз"
+  ],
+  "sl_price": [
+    "Sotuv narxi",
+    "Цена продажи",
+    "Сотув нархи"
+  ],
+  "sl_unit": [
+    "1 birlik narxi",
+    "Цена за единицу",
+    "1 бирлик нархи"
+  ],
+  "sl_tax": [
+    "Daromad solig‘i",
+    "Налог с дохода",
+    "Даромад солиғи"
+  ],
+  "sl_net": [
+    "Sof daromad",
+    "Чистый доход",
+    "Соф даромад"
+  ],
+  "sl_loss": [
+    "Narx tannarx va xarajatlardan past: zarar bilan sotilmoqda.",
+    "Цена ниже себестоимости и расходов: продажа в убыток.",
+    "Нарх таннарх ва харажатлардан паст: зарар билан сотилмоқда."
+  ],
+  "sl_reset": [
+    "Hisoblangan narxni qo‘yish (+{x}%): {y}",
+    "Вернуть расчётную цену (+{x}%): {y}",
+    "Ҳисобланган нархни қўйиш (+{x}%): {y}"
+  ],
+  "pr_title": [
+    "Sotuv narxi va soliq",
+    "Цена продажи и налог",
+    "Сотув нархи ва солиқ"
+  ],
+  "pr_hint": [
+    "Narx = (tannarx + xarajatlar) + ustama. Soliq faqat daromaddan olinadi. O‘zgarish faqat yangi sotuvlarga ta’sir qiladi.",
+    "Цена = (себестоимость + расходы) + наценка. Налог берётся только с дохода. Изменения действуют только на новые продажи.",
+    "Нарх = (таннарх + харажатлар) + устама. Солиқ фақат даромаддан олинади. Ўзгариш фақат янги сотувларга таъсир қилади."
+  ],
+  "pr_markup": [
+    "Ustama, %",
+    "Наценка, %",
+    "Устама, %"
+  ],
+  "pr_tax": [
+    "Daromad solig‘i, %",
+    "Налог с дохода, %",
+    "Даромад солиғи, %"
+  ],
+  "PRICING_FORMAT": [
+    "Ustama 0–1000, soliq 0–100 foiz bo‘lishi kerak",
+    "Наценка должна быть 0–1000, налог 0–100 процентов",
+    "Устама 0–1000, солиқ 0–100 фоиз бўлиши керак"
+  ],
+  "INSUFFICIENT_STOCK": [
+    "Omborda buncha mahsulot yo‘q",
+    "На складе недостаточно товара",
+    "Омборда бунча маҳсулот йўқ"
+  ],
+  "st_net": [
+    "Sof daromad (sotuvdan)",
+    "Чистый доход (с продаж)",
+    "Соф даромад (сотувдан)"
+  ],
+  "st_untaxed": [
+    "Eski {x} ta sotuvda soliq hisoblanmagan",
+    "В {x} старых продажах налог не рассчитан",
+    "Эски {x} та сотувда солиқ ҳисобланмаган"
   ]
 }

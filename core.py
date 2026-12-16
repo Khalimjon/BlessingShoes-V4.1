@@ -18,6 +18,13 @@ def qty(v):
     if n!=n.to_integral_value() or n<=0: raise ValueError('Quantity must be positive, max 6 decimals')
     return int(n)
 def now(): return datetime.now().isoformat(timespec='seconds')
+def sale_terms(cost,expense,markup,tax_rate,revenue=None):
+    """Price = (cost + expenses) + markup %; tax is taken from the profit, never from a loss."""
+    def part(v,percent): return int((D(v)*percent/100).quantize(D(1),rounding=ROUND_HALF_UP))
+    base=cost+expense; suggested=base+part(base,markup)
+    if revenue is None: revenue=suggested
+    profit=revenue-base; tax=part(max(0,profit),tax_rate)
+    return dict(cost=cost,expense=expense,base=base,suggested=suggested,revenue=revenue,profit=profit,tax=tax,net=profit-tax)
 class Store:
     def __init__(self,path):
         self.db=sqlite3.connect(path); self.db.row_factory=sqlite3.Row
@@ -28,6 +35,10 @@ class Store:
         CREATE TABLE IF NOT EXISTS lots(id INTEGER PRIMARY KEY,product INTEGER REFERENCES products(id),op INTEGER REFERENCES ops(id),doc INTEGER REFERENCES docs(id),q INTEGER CHECK(q>=0),value INTEGER CHECK(value>=0));
         CREATE TABLE IF NOT EXISTS movements(id INTEGER PRIMARY KEY,op INTEGER REFERENCES ops(id),lot INTEGER REFERENCES lots(id),q INTEGER,value INTEGER);
         CREATE TABLE IF NOT EXISTS recipes(name TEXT PRIMARY KEY,body TEXT);''')
+        # Selling expenses and profit tax of a sale; tax is NULL for sales booked before V4.3.
+        have={r['name'] for r in self.db.execute('PRAGMA table_info(ops)')}
+        for column in ('expense INTEGER DEFAULT 0','tax INTEGER'):
+            if column.split()[0] not in have: self.db.execute('ALTER TABLE ops ADD COLUMN '+column)
     def product(self,sku,name,hs,unit):
         if not all(str(x).strip() for x in (sku,name,unit)): raise ValueError('SKU/name/unit required')
         with self.db: return self.db.execute('INSERT INTO products(sku,name,hs,unit) VALUES(?,?,?,?)',(sku.strip(),name.strip(),hs.strip(),unit.strip())).lastrowid
@@ -35,15 +46,21 @@ class Store:
     def add(self,p,q,v,op,doc=None):
         l=self.db.execute('INSERT INTO lots(product,op,doc,q,value) VALUES(?,?,?,?,?)',(p,op,doc,q,v)).lastrowid
         self.db.execute('INSERT INTO movements(op,lot,q,value) VALUES(?,?,?,?)',(op,l,q,v))
-    def take(self,p,q,op):
-        left=q; cost=0
+    def pick(self,p,q):
+        """Oldest lots first: [(lot, quantity, value)] covering q. Changes nothing."""
+        left=q; out=[]
         for l in self.db.execute('SELECT * FROM lots WHERE product=? AND q>0 ORDER BY id',(p,)).fetchall():
-            n=min(left,l['q']); v=l['value'] if n==l['q'] else int((D(l['value'])*n/l['q']).quantize(D(1),rounding=ROUND_HALF_UP))
-            self.db.execute('UPDATE lots SET q=q-?,value=value-? WHERE id=?',(n,v,l['id']))
-            self.db.execute('INSERT INTO movements(op,lot,q,value) VALUES(?,?,?,?)',(op,l['id'],-n,-v)); left-=n;cost+=v
             if not left: break
-        if left: raise ValueError('Insufficient stock')
-        return cost
+            n=min(left,l['q']); v=l['value'] if n==l['q'] else int((D(l['value'])*n/l['q']).quantize(D(1),rounding=ROUND_HALF_UP))
+            out.append((l['id'],n,v)); left-=n
+        if left: raise ValueError('INSUFFICIENT_STOCK')
+        return out
+    def take(self,p,q,op):
+        lots=self.pick(p,q)
+        for l,n,v in lots:
+            self.db.execute('UPDATE lots SET q=q-?,value=value-? WHERE id=?',(n,v,l))
+            self.db.execute('INSERT INTO movements(op,lot,q,value) VALUES(?,?,?,?)',(op,l,-n,-v))
+        return sum(v for _,_,v in lots)
     def receipt(self,rows,ref,meta):
         if not ref.strip() or not rows: raise ValueError('Reference and rows required')
         with (nullcontext() if self.db.in_transaction else self.db):
@@ -58,9 +75,14 @@ class Store:
                 doc=self.db.execute('INSERT INTO docs(ref,created,meta) VALUES(?,?,?)',(ref.strip(),now(),json.dumps(meta,ensure_ascii=False))).lastrowid
             op=self.op('receipt',ref)
             for r in rows: self.add(r['product'],qty(r['qty']),money(r['cost']),op,doc)
-    def sale(self,p,q,revenue,note):
+    def quote(self,p,q,expense='0',revenue='',markup='0',tax='0'):
+        cost=sum(v for _,_,v in self.pick(p,qty(q)))
+        return sale_terms(cost,money(expense or 0),num(markup),num(tax),money(revenue) if str(revenue).strip() else None)
+    def sale(self,p,q,revenue,note,expense='0',markup='0',tax='0'):
         with self.db:
-            op=self.op('sale',note,money(revenue)); c=self.take(p,qty(q),op); self.db.execute('UPDATE ops SET cost=? WHERE id=?',(c,op))
+            t=self.quote(p,q,expense,revenue,markup,tax); op=self.op('sale',note,t['revenue'])
+            if self.take(p,qty(q),op)!=t['cost']: raise ValueError('INSUFFICIENT_STOCK')
+            self.db.execute('UPDATE ops SET cost=?,expense=?,tax=? WHERE id=?',(t['cost'],t['expense'],t['tax'],op))
     def process(self,name,inputs,outputs,extra):
         if not name.strip() or not inputs or not outputs: raise ValueError('Process, inputs and outputs required')
         weights=[num(r['weight']) for r in outputs]; total=sum(weights)
