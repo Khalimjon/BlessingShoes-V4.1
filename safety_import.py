@@ -114,7 +114,8 @@ def cancel(s,doc,reason):
   lots=db.execute('SELECT * FROM lots WHERE doc=?',(doc,)).fetchall()
   if not lots:raise ValueError('INVALID_DRAFT')
   for l in lots:
-   if db.execute('SELECT 1 FROM movements WHERE lot=? AND q<0',(l['id'],)).fetchone():raise ValueError('USED_STOCK')
+   # A cancelled sale puts the goods back, so compare with what was received.
+   if tuple(db.execute('SELECT q,value FROM movements WHERE lot=? ORDER BY id',(l['id'],)).fetchone())!=(l['q'],l['value']):raise ValueError('USED_STOCK')
   op=s.op('receipt_cancel',(d['logical_ref'] or d['ref'])+' | '+reason)
   for l in lots:
    db.execute('INSERT INTO movements(op,lot,q,value) VALUES(?,?,?,?)',(op,l['id'],-l['q'],-l['value']));db.execute('UPDATE lots SET q=0,value=0 WHERE id=?',(l['id'],))

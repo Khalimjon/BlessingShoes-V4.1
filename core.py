@@ -37,7 +37,8 @@ class Store:
         CREATE TABLE IF NOT EXISTS recipes(name TEXT PRIMARY KEY,body TEXT);''')
         # Selling expenses and profit tax of a sale; tax is NULL for sales booked before V4.3.
         have={r['name'] for r in self.db.execute('PRAGMA table_info(ops)')}
-        for column in ('expense INTEGER DEFAULT 0','tax INTEGER'):
+        # invoice: the sale_invoices row a sale came from; day: its date when that is not the booking date.
+        for column in ('expense INTEGER DEFAULT 0','tax INTEGER','invoice INTEGER','day TEXT'):
             if column.split()[0] not in have: self.db.execute('ALTER TABLE ops ADD COLUMN '+column)
     def product(self,sku,name,hs,unit):
         if not all(str(x).strip() for x in (sku,name,unit)): raise ValueError('SKU/name/unit required')
