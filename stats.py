@@ -1,7 +1,7 @@
 """Business statistics: sales, imports, customs burden and stock for one period.
 
 All money is in tiyin (1/100 UZS) and USD cents, as everywhere else in the app.
-Sales are dated by booking, imports by the customs declaration date.
+Sales are dated by booking (by invoice date when booked from an invoice), imports by the customs declaration date.
 Cancelled receipts are excluded.
 """
 import io, json, re
@@ -28,8 +28,8 @@ def import_lines(db):
     return out
 
 def sale_lines(db):
-    return [dict(r) for r in db.execute('''SELECT o.id, substr(o.created,1,10) date, o.revenue, o.cost, COALESCE(o.expense,0) expense, COALESCE(o.tax,0) tax, o.tax IS NULL untaxed, p.name, p.unit, -SUM(m.q)/1e6 qty
-        FROM ops o JOIN movements m ON m.op=o.id JOIN lots l ON l.id=m.lot JOIN products p ON p.id=l.product WHERE o.kind='sale' GROUP BY o.id ORDER BY o.created''')]
+    return [dict(r) for r in db.execute('''SELECT o.id, COALESCE('i'||o.invoice,o.id) sale, COALESCE(o.day,substr(o.created,1,10)) date, o.revenue, o.cost, COALESCE(o.expense,0) expense, COALESCE(o.tax,0) tax, o.tax IS NULL untaxed, COALESCE(p.name,o.note) name, COALESCE(p.unit,'') unit, COALESCE(-SUM(m.q),0)/1e6 qty
+        FROM ops o LEFT JOIN movements m ON m.op=o.id LEFT JOIN lots l ON l.id=m.lot LEFT JOIN products p ON p.id=l.product WHERE o.kind='sale' GROUP BY o.id ORDER BY date,o.id''')]
 
 def total(rows, *keys): return {k: sum(r[k] for r in rows) for k in keys}
 
@@ -54,7 +54,7 @@ def report(db, a):
         s, i = within(sales, lo, hi), within(imports, lo, hi)
         v = {**total(s, 'revenue', 'cost', 'expense', 'tax', 'untaxed'), **total(i, 'usd', 'exempt', *PARTS)}
         gross = v['revenue'] - v['cost']
-        return dict(v, gross=gross, net=gross - v['expense'] - v['tax'], sales=len(s), customs=v['duty'] + v['vat'] + v['fee'], declarations=len({r['doc'] for r in i}))
+        return dict(v, gross=gross, net=gross - v['expense'] - v['tax'], sales=len({r['sale'] for r in s}), customs=v['duty'] + v['vat'] + v['fee'], declarations=len({r['doc'] for r in i}))
     days = (last - first).days + 1
     now = headline(first, last)
     # An open-ended period has nothing to compare with.
@@ -94,7 +94,7 @@ def report(db, a):
     stock = sorted(group(lots, ('name', 'unit'), 'qty', 'value'), key=lambda g: -g['value'])
     value = sum(l['value'] for l in lots)
     used = -db.execute('''SELECT COALESCE(SUM(m.value),0) FROM movements m JOIN ops o ON o.id=m.op WHERE m.value<0 AND o.kind IN ('sale','process')
-        AND substr(o.created,1,10) BETWEEN ? AND ?''', (first.isoformat(), last.isoformat())).fetchone()[0]
+        AND COALESCE(o.day,substr(o.created,1,10)) BETWEEN ? AND ?''', (first.isoformat(), last.isoformat())).fetchone()[0]
     return dict(start=first.isoformat(), end=last.isoformat(), days=days, now=now, previous=previous, trend=[dict(v, key=k) for k, v in trend.items()],
                 top=top, burden=burden, prices=prices, stock=stock, ages=ages, stock_value=value, used=used, cover=round(value * days / used) if used else None)
 

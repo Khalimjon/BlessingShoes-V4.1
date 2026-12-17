@@ -19,10 +19,10 @@ def report(db,a):
  cash=db.execute("SELECT count(*),coalesce(sum(json_extract(body,'$.credit')),0),coalesce(sum(json_extract(body,'$.debit')),0)"+sql,args).fetchone()
  wh=["kind='sale'"]; vals=[]
  for v,op in [(start,'>='),(end,'<=')]:
-  if v:wh.append('substr(created,1,10)'+op+'?');vals.append(v)
+  if v:wh.append('COALESCE(day,substr(created,1,10))'+op+'?');vals.append(v)
  sale_sql=' FROM ops WHERE '+' AND '.join(wh)
- sales=db.execute('SELECT count(*),coalesce(sum(revenue),0),coalesce(sum(cost),0)'+sale_sql,vals).fetchone()
- months=[dict(r) for r in db.execute("SELECT substr(created,1,7) month,sum(revenue) revenue,sum(cost) cost"+sale_sql+' GROUP BY month ORDER BY month',vals)]
+ sales=db.execute("SELECT count(DISTINCT COALESCE('i'||invoice,id)),coalesce(sum(revenue),0),coalesce(sum(cost),0)"+sale_sql,vals).fetchone()
+ months=[dict(r) for r in db.execute("SELECT substr(COALESCE(day,created),1,7) month,sum(revenue) revenue,sum(cost) cost"+sale_sql+' GROUP BY month ORDER BY month',vals)]
  cash_months=[dict(r) for r in db.execute("SELECT substr(json_extract(body,'$.date'),1,7) month,sum(json_extract(body,'$.credit')) credit,sum(json_extract(body,'$.debit')) debit"+sql+' GROUP BY month ORDER BY month',args)]
  categories=[dict(r) for r in db.execute("SELECT category,sum(json_extract(body,'$.credit')) credit,sum(json_extract(body,'$.debit')) debit,count(*) n"+sql+' GROUP BY category ORDER BY debit DESC',args)]
  return dict(count=cash[0],income=cash[1],outflow=cash[2],sale_count=sales[0],revenue=sales[1],cost=sales[2],gross=sales[1]-sales[2],months=months,cash_months=cash_months,categories=categories,stock=db.execute('SELECT coalesce(sum(value),0) FROM lots').fetchone()[0])

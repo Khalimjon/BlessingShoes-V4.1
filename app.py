@@ -10,6 +10,7 @@ import supply
 import logistics
 import names
 import stats
+import sales_invoice
 ROOT=Path(os.getenv('LOCALAPPDATA',str(Path.home())))/'BlessingShoes'; ROOT.mkdir(parents=True,exist_ok=True)
 HERE=Path(__file__).resolve().parent
 TOKEN=secrets.token_hex(24)
@@ -43,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
   if filename:self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
   self.end_headers();self.wfile.write(data)
  def do_GET(self):
-  files={'/':'index.html','/ui.js':'ui.js','/supply_ui.js':'supply_ui.js','/logistics_ui.js':'logistics_ui.js','/finance_ui.js':'finance_ui.js','/stats_ui.js':'stats_ui.js','/style.css':'style.css','/translations.json':'translations.json'}
+  files={'/':'index.html','/ui.js':'ui.js','/supply_ui.js':'supply_ui.js','/logistics_ui.js':'logistics_ui.js','/finance_ui.js':'finance_ui.js','/stats_ui.js':'stats_ui.js','/sales_invoice_ui.js':'sales_invoice_ui.js','/style.css':'style.css','/translations.json':'translations.json'}
   if self.path in files:
    f=files[self.path];data=(HERE/f).read_bytes();self.send(data,{'html':'text/html; charset=utf-8','js':'application/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]]);return
   if self.path=='/token':self.send({'token':TOKEN});return
@@ -52,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
   if self.headers.get('X-Token')!=TOKEN or self.headers.get('Origin') not in (None,f'http://127.0.0.1:{self.server.server_port}'):self.send({'error':'Forbidden'},status=403);return
   s=None
   try:
-   n=int(self.headers.get('Content-Length',0));assert 0<n<50_000_000,'File too large';a=json.loads(self.rfile.read(n));s=Store(ROOT/'warehouse.sqlite3');db=s.db;guard.setup(db);names.setup(db);company(db);k=self.path[5:]
+   n=int(self.headers.get('Content-Length',0));assert 0<n<50_000_000,'File too large';a=json.loads(self.rfile.read(n));s=Store(ROOT/'warehouse.sqlite3');db=s.db;guard.setup(db);names.setup(db);sales_invoice.setup(db);company(db);k=self.path[5:]
    if k.startswith('logistics_'):result=logistics.action(db,k,a)
    elif k.startswith('supply_'):result=supply.action(db,k,a)
    elif k.startswith('bank_'):
@@ -62,6 +63,7 @@ class Handler(BaseHTTPRequestHandler):
     elif k=='bank_reconciliation':result=performance.reconcile(db)
     elif k=='bank_link':result=performance.link(db,a)
     else:result=analytics.action(db,k,a)
+   elif k.startswith('sinv_'):result=sales_invoice.action(s,k,a,pricing(db))
    elif k=='stats':result=stats.report(db,a)
    elif k=='stats_export':self.send(stats.export(db,a,lambda x:names.translate(db,x),int(a.get('lang',0))),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',filename='statistics.xlsx');return
    elif k=='name_get':result=names.entry(db,a['source'])
@@ -69,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
    elif k=='company_save':result=company_save(db,a)
    elif k=='pricing_save':result=pricing_save(db,a)
    elif k=='state':
-    result=dict(company=dict(tin=guard.TIN,account=finance.ACCOUNT,locked=[k for k in ENV if ENV[k]]),pricing=pricing(db),stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
+    result=dict(company=dict(tin=guard.TIN,account=finance.ACCOUNT,locked=[k for k in ENV if ENV[k]]),pricing=pricing(db),sinv=sales_invoice.listing(db),stock=guard.stock(s),ops=[dict(r) for r in db.execute('SELECT * FROM ops ORDER BY id DESC')],docs=[{**dict(r),'ref':r['logical_ref'] or r['ref']} for r in db.execute('SELECT * FROM docs ORDER BY id DESC')],recipes=[dict(r) for r in db.execute('SELECT * FROM recipes ORDER BY name')],path=str(ROOT),drafts=[dict(r) for r in db.execute("SELECT id,ref,created FROM drafts WHERE stage='draft' ORDER BY created DESC")],cancellations=[dict(r) for r in db.execute("SELECT * FROM cancellations")],audit=[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC")])
     result['names']=names.translate(db,{p['name'] for p in result['stock']}|{x['name'] for d in result['docs'] for x in json.loads(d['meta']).get('approved_rows') or [] if x.get('name')})
    elif k=='product':result=s.product(*(a[x] for x in ['sku','name','hs','unit']))
    elif k=='sale':result=s.sale(a['product'],a['qty'],a['revenue'],a['note'],a.get('expense','0'),**pricing(db))
@@ -139,9 +141,9 @@ class Handler(BaseHTTPRequestHandler):
    if s:s.db.close()
 if __name__=='__main__':
  # Preserve a pre-migration copy of the existing database, once per upgrade.
- dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_3.sqlite3'
+ dbpath=ROOT/'warehouse.sqlite3'; backup=ROOT/'before_v4_4.sqlite3'
  if dbpath.exists() and not backup.exists():
   store=Store(dbpath)
   try:store.backup(backup)
   finally:store.db.close()
- server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.3 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()
+ server=HTTPServer(('127.0.0.1',8775),Handler);url=f'http://127.0.0.1:{server.server_port}';print('BLESSING SHOES V4.4 | '+url,flush=True);threading.Timer(.5,lambda:webbrowser.open(url)).start();server.serve_forever()

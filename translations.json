@@ -1893,5 +1893,265 @@
     "Eski {x} ta sotuvda soliq hisoblanmagan",
     "В {x} старых продажах налог не рассчитан",
     "Эски {x} та сотувда солиқ ҳисобланмаган"
+  ],
+  "sinvoice": [
+    "Faktura orqali",
+    "По счёт-фактуре",
+    "Фактура орқали"
+  ],
+  "si_manual": [
+    "Qo‘lda sotuv",
+    "Ручная продажа",
+    "Қўлда сотув"
+  ],
+  "si_title": [
+    "Hisob-faktura orqali sotuv",
+    "Продажа по счёт-фактуре",
+    "Ҳисоб-фактура орқали сотув"
+  ],
+  "si_drop": [
+    "Fakturalarni shu yerga tashlang",
+    "Перетащите счета-фактуры сюда",
+    "Фактураларни шу ерга ташланг"
+  ],
+  "si_hint": [
+    "JSON, ZIP, Excel yoki PDF. Bir nechta faylni birdan yuklash mumkin. Eng aniq o‘qiladigani — JSON yoki Excel.",
+    "JSON, ZIP, Excel или PDF. Можно загрузить несколько файлов сразу. Точнее всего читаются JSON и Excel.",
+    "JSON, ZIP, Excel ёки PDF. Бир нечта файлни бирдан юклаш мумкин. Энг аниқ ўқиладигани — JSON ёки Excel."
+  ],
+  "si_pick": [
+    "Faktura tanlash",
+    "Выбрать счёт-фактуру",
+    "Фактура танлаш"
+  ],
+  "si_drafts": [
+    "Tasdiqlanmagan fakturalar",
+    "Неподтверждённые счета-фактуры",
+    "Тасдиқланмаган фактуралар"
+  ],
+  "si_done": [
+    "Fakturalar bo‘yicha sotuvlar",
+    "Продажи по счетам-фактурам",
+    "Фактуралар бўйича сотувлар"
+  ],
+  "si_number": [
+    "Faktura raqami",
+    "Номер фактуры",
+    "Фактура рақами"
+  ],
+  "si_date": [
+    "Faktura sanasi",
+    "Дата фактуры",
+    "Фактура санаси"
+  ],
+  "si_buyer": [
+    "Xaridor",
+    "Покупатель",
+    "Харидор"
+  ],
+  "si_contract": [
+    "Shartnoma",
+    "Договор",
+    "Шартнома"
+  ],
+  "si_total": [
+    "Jami, QQS bilan",
+    "Всего с НДС",
+    "Жами, ҚҚС билан"
+  ],
+  "si_vat": [
+    "QQS",
+    "НДС",
+    "ҚҚС"
+  ],
+  "si_net_sum": [
+    "QQSsiz summa",
+    "Сумма без НДС",
+    "ҚҚСсиз сумма"
+  ],
+  "si_review": [
+    "Fakturani tekshirish",
+    "Проверка счёта-фактуры",
+    "Фактурани текшириш"
+  ],
+  "si_match": [
+    "Har bir qator uchun ombordagi mahsulotni tanlang. Tanlov eslab qolinadi va keyingi fakturada o‘zi qo‘yiladi.",
+    "Для каждой строки выберите товар со склада. Выбор запоминается и подставится в следующей фактуре.",
+    "Ҳар бир қатор учун омбордаги маҳсулотни танланг. Танлов эслаб қолинади ва кейинги фактурада ўзи қўйилади."
+  ],
+  "si_item": [
+    "Fakturadagi nomi",
+    "Название в фактуре",
+    "Фактурадаги номи"
+  ],
+  "si_price": [
+    "Narxi",
+    "Цена",
+    "Нархи"
+  ],
+  "si_stock": [
+    "Ombordagi mahsulot",
+    "Товар на складе",
+    "Омбордаги маҳсулот"
+  ],
+  "si_choose": [
+    "— tanlang —",
+    "— выберите —",
+    "— танланг —"
+  ],
+  "si_service": [
+    "Xizmat (ombordan chiqmaydi)",
+    "Услуга (без списания со склада)",
+    "Хизмат (омбордан чиқмайди)"
+  ],
+  "si_checked": [
+    "Ma’lumotlarni fakturaning asli bilan solishtirdim",
+    "Я сверил данные с оригиналом фактуры",
+    "Маълумотларни фактуранинг асли билан солиштирдим"
+  ],
+  "si_approve": [
+    "Sotuvni tasdiqlash",
+    "Подтвердить продажу",
+    "Сотувни тасдиқлаш"
+  ],
+  "si_notready": [
+    "Qizil yozuvli qatorlarni to‘g‘rilang",
+    "Исправьте строки с красной пометкой",
+    "Қизил ёзувли қаторларни тўғриланг"
+  ],
+  "si_confirm": [
+    "Mahsulotlar ombordan chiqariladi. Tasdiqlaysizmi?",
+    "Товары будут списаны со склада. Подтвердить?",
+    "Маҳсулотлар омбордан чиқарилади. Тасдиқлайсизми?"
+  ],
+  "si_cancel": [
+    "Sotuv bekor qilinadi va mahsulotlar omborga qaytadi. Davom etasizmi?",
+    "Продажа будет отменена, товары вернутся на склад. Продолжить?",
+    "Сотув бекор қилинади ва маҳсулотлар омборга қайтади. Давом этасизми?"
+  ],
+  "sale_cancel": [
+    "Sotuvni bekor qilish",
+    "Отмена продажи",
+    "Сотувни бекор қилиш"
+  ],
+  "sale_void": [
+    "Bekor qilingan sotuv",
+    "Отменённая продажа",
+    "Бекор қилинган сотув"
+  ],
+  "sinv_draft": [
+    "Faktura yuklandi",
+    "Фактура загружена",
+    "Фактура юкланди"
+  ],
+  "sinv_approved": [
+    "Faktura bo‘yicha sotildi",
+    "Продано по фактуре",
+    "Фактура бўйича сотилди"
+  ],
+  "sinv_discarded": [
+    "Faktura o‘chirildi",
+    "Фактура удалена",
+    "Фактура ўчирилди"
+  ],
+  "sinv_cancelled": [
+    "Faktura sotuvi bekor qilindi",
+    "Продажа по фактуре отменена",
+    "Фактура сотуви бекор қилинди"
+  ],
+  "W_INV_CORRECTED": [
+    "Bu tuzatilgan faktura. Eskisi bo‘yicha sotuv kiritilgan bo‘lsa, avval uni bekor qiling.",
+    "Это исправленная фактура. Если продажа по старой уже внесена, сначала отмените её.",
+    "Бу тузатилган фактура. Эскиси бўйича сотув киритилган бўлса, аввал уни бекор қилинг."
+  ],
+  "W_INV_NO_TOTAL": [
+    "Faylda jami summa topilmadi. Barcha qatorlar o‘qilganini o‘zingiz tekshiring.",
+    "В файле не найдена итоговая сумма. Проверьте сами, что прочитаны все строки.",
+    "Файлда жами сумма топилмади. Барча қаторлар ўқилганини ўзингиз текширинг."
+  ],
+  "W_INV_PRICE": [
+    "Miqdor × narx summaga mos emas, qatorlar: {x}. Miqdorni tekshiring.",
+    "Количество × цена не совпадает с суммой, строки: {x}. Проверьте количество.",
+    "Миқдор × нарх суммага мос эмас, қаторлар: {x}. Миқдорни текширинг."
+  ],
+  "W_INV_LOW": [
+    "Faktura narxi tannarx va xarajat + {x}% dan past. Hisoblangan narx (QQSsiz): {y}",
+    "Цена фактуры ниже себестоимости и расходов + {x}%. Расчётная цена (без НДС): {y}",
+    "Фактура нархи таннарх ва харажат + {x}% дан паст. Ҳисобланган нарх (ҚҚСсиз): {y}"
+  ],
+  "INV_FORMAT": [
+    "Fayl turi mos emas. JSON, ZIP, Excel yoki PDF yuklang",
+    "Неподходящий тип файла. Загрузите JSON, ZIP, Excel или PDF",
+    "Файл тури мос эмас. JSON, ZIP, Excel ёки PDF юкланг"
+  ],
+  "INV_NOT_INVOICE": [
+    "Bu hisob-faktura emas",
+    "Это не счёт-фактура",
+    "Бу ҳисоб-фактура эмас"
+  ],
+  "INV_TABLE": [
+    "Mahsulotlar jadvali o‘qilmadi. Shu fakturaning JSON yoki Excel faylini yuklang",
+    "Не удалось прочитать таблицу товаров. Загрузите эту фактуру в JSON или Excel",
+    "Маҳсулотлар жадвали ўқилмади. Шу фактуранинг JSON ёки Excel файлини юкланг"
+  ],
+  "INV_SCAN": [
+    "Bu skaner yoki rasm, matni yo‘q. Fakturaning asl PDF, JSON yoki Excel faylini yuklang",
+    "Это скан или картинка без текста. Загрузите исходный PDF, JSON или Excel",
+    "Бу сканер ёки расм, матни йўқ. Фактуранинг асл PDF, JSON ёки Excel файлини юкланг"
+  ],
+  "INV_TOTAL": [
+    "Fakturadagi summalar bir-biriga mos kelmadi",
+    "Суммы в фактуре не сходятся",
+    "Фактурадаги суммалар бир-бирига мос келмади"
+  ],
+  "INV_KIND": [
+    "Qo‘shimcha yoki maxsus turdagi faktura avtomatik qabul qilinmaydi",
+    "Дополнительные и особые фактуры автоматически не принимаются",
+    "Қўшимча ёки махсус турдаги фактура автоматик қабул қилинмайди"
+  ],
+  "INV_RETURN": [
+    "Fakturada manfiy yoki nol miqdor bor (qaytarish). U avtomatik qabul qilinmaydi",
+    "В фактуре есть отрицательное или нулевое количество (возврат). Автоматически не принимается",
+    "Фактурада манфий ёки ноль миқдор бор (қайтариш). У автоматик қабул қилинмайди"
+  ],
+  "INV_INCOMING": [
+    "Bu fakturada siz xaridorsiz. Bu sotuv emas, xarid",
+    "В этой фактуре вы покупатель. Это закупка, а не продажа",
+    "Бу фактурада сиз харидорсиз. Бу сотув эмас, харид"
+  ],
+  "INV_DUPLICATE": [
+    "Bu faktura bo‘yicha sotuv allaqachon kiritilgan",
+    "Продажа по этой фактуре уже внесена",
+    "Бу фактура бўйича сотув аллақачон киритилган"
+  ],
+  "INV_HEADER": [
+    "Faktura raqami va sanasini to‘g‘ri kiriting",
+    "Укажите правильные номер и дату фактуры",
+    "Фактура рақами ва санасини тўғри киритинг"
+  ],
+  "INV_CHOOSE": [
+    "Mahsulotni tanlang",
+    "Выберите товар",
+    "Маҳсулотни танланг"
+  ],
+  "INV_FACTOR": [
+    "Birliklar nisbatini kiriting",
+    "Укажите соотношение единиц",
+    "Бирликлар нисбатини киритинг"
+  ],
+  "si_sold": [
+    "Sotildi",
+    "Продано",
+    "Сотилди"
+  ],
+  "si_reason": [
+    "Bekor qilish sababi",
+    "Причина отмены",
+    "Бекор қилиш сабаби"
+  ],
+  "INV_NO_SELLER": [
+    "Fakturada sotuvchi STIRi topilmadi. JSON yoki Excel faylini yuklang",
+    "В фактуре не найден ИНН продавца. Загрузите JSON или Excel",
+    "Фактурада сотувчи СТИРи топилмади. JSON ёки Excel файлини юкланг"
   ]
 }
